@@ -78,11 +78,13 @@ export function AutoTeluguSync() {
       try {
         for (const m of mutations) {
           if (m.type === "characterData" && m.target.nodeType === Node.TEXT_NODE) {
-            // Update stored English if switching content dynamically
+            const val = m.target.nodeValue ?? "";
+            const hasTelugu = /[\u0C00-\u0C7F]/.test(val);
             if (lang === "en") {
-              originals.set(m.target as Text, m.target.nodeValue ?? "");
-            } else {
-              const val = m.target.nodeValue ?? "";
+              if (!hasTelugu) {
+                originals.set(m.target as Text, val);
+              }
+            } else if (!hasTelugu) {
               const translated = translateTextToTelugu(val);
               if (translated !== val) {
                 originals.set(m.target as Text, val);

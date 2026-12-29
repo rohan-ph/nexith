@@ -166,7 +166,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
         )}
       >
         <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-white" : "text-[#64748B]")} />
-        {!collapsed && <span className="truncate">{label}</span>}
+        {!collapsed && <span data-no-translate className="truncate">{label}</span>}
       </Link>
     );
   };
@@ -181,8 +181,14 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
               <p className="text-[15px] font-bold tracking-tight text-[#102A56] dark:text-white leading-none">
                 MY<span className="text-[#D4A843]">KEC</span>
               </p>
-              <p className="text-[10px] font-medium text-[#64748B] dark:text-slate-400 mt-1 truncate">
-                {ROLE_LABELS[user.role] || user.role} Portal
+              <p data-no-translate className="text-[10px] font-medium text-[#64748B] dark:text-slate-400 mt-1 truncate">
+                {lang === "te"
+                  ? user.role === "FACULTY"
+                    ? "అధ్యాపకుల పోర్టల్"
+                    : user.role === "PARENT"
+                    ? "తల్లిదండ్రుల పోర్టల్"
+                    : "విద్యార్థి పోర్టల్"
+                  : `${ROLE_LABELS[user.role] || user.role} Portal`}
               </p>
             </div>
           )}
