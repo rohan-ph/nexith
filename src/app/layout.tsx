@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 import { AppProvider } from "@/components/AppContext";
+import { AutoTeluguSync } from "@/components/AutoTeluguSync";
 import "./globals.css";
 
 const inter = Inter({
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0F172A] dark:text-slate-100">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <AppProvider>
+            <AutoTeluguSync />
             {children}
             <Toaster richColors position="top-right" />
           </AppProvider>

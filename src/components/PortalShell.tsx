@@ -285,6 +285,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
             <button
               onClick={() => setLang(lang === "en" ? "te" : "en")}
               title="Toggle English / Telugu"
+              data-no-translate
               className="inline-flex items-center gap-1 h-9 px-2.5 rounded-xl border border-[#E2E8F0] dark:border-slate-700 text-[11px] font-semibold text-[#475569] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
               <Languages className="w-3.5 h-3.5" />
