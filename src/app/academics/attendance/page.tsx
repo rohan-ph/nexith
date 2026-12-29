@@ -102,7 +102,7 @@ export default function AttendancePage() {
         <StatCard
           label="Required Threshold"
           value={`${threshold}%`}
-          hint="Configured by KEC Admin"
+          hint="Configured by CampusLedger Admin"
           tone="navy"
           icon={<AlertTriangle className="w-5 h-5" />}
         />

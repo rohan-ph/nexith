@@ -42,7 +42,7 @@ export default function CurriculumPage() {
 
       <div className="grid sm:grid-cols-3 gap-4 mb-6">
         <StatCard label="Credits Earned" value={`${student?.earnedCredits ?? 0} / ${student?.totalCreditsRequired ?? 160}`} hint="On track for graduation" tone="navy" icon={<Award className="w-5 h-5" />} />
-        <StatCard label="Active Regulation" value={data.settings?.regulation || "R23"} hint="Configurable by KEC Admin" tone="blue" icon={<Award className="w-5 h-5" />} />
+        <StatCard label="Active Regulation" value={data.settings?.regulation || "R23"} hint="Configurable by CampusLedger Admin" tone="blue" icon={<Award className="w-5 h-5" />} />
         <StatCard label="Minor / Honours Track" value={student?.minorTrack ? "Enrolled" : "Eligible"} hint={student?.minorTrack || "Open to CGPA ≥ 7.5"} tone="gold" icon={<Award className="w-5 h-5" />} />
       </div>
 
@@ -71,7 +71,7 @@ export default function CurriculumPage() {
         <div className="p-5">
           <DataTable
             rows={catalog}
-            exportName="kec-curriculum.csv"
+            exportName="campusledger-curriculum.csv"
             columns={[
               { key: "code", label: "Code" },
               { key: "title", label: "Course Title" },

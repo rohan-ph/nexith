@@ -55,7 +55,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-[#F8FAFC] dark:bg-[#0B1220]">
-      {/* Left Institutional Panel — Centered KEC Logo + MYKEC below */}
+      {/* Left Institutional Panel — Centered MYCAMPUS Logo + Label */}
       <div className="relative hidden lg:flex lg:col-span-6 flex-col items-center justify-center p-12 xl:p-16 bg-[#102A56] text-white overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.06]"
@@ -69,19 +69,19 @@ export default function LoginPage() {
         <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-[#D4A843]/15 blur-3xl" />
 
         <div className="relative z-10 flex flex-col items-center text-center max-w-md">
-          <div className="w-48 h-48 xl:w-56 xl:h-56 rounded-full bg-white p-4 shadow-2xl border-4 border-[#D4A843]/80 flex items-center justify-center overflow-hidden">
+          <div className="w-44 h-44 xl:w-52 xl:h-52 rounded-[44px] shadow-2xl overflow-hidden flex items-center justify-center">
             <img
-              src="/kec-logo.png"
-              alt="Kuppam Engineering College Logo"
+              src="/mycampus-logo.svg"
+              alt="MYCAMPUS Logo"
               className="w-full h-full object-contain"
             />
           </div>
 
           <h1 className="mt-7 text-5xl font-extrabold tracking-tight leading-none">
-            MY<span className="text-[#D4A843]">KEC</span>
+            MY<span className="text-[#D4A843]">CAMPUS</span>
           </h1>
           <p className="mt-3 text-base font-medium text-blue-100/90">
-            Kuppam Engineering College
+            CampusLedger
           </p>
           <p className="mt-1 text-sm text-blue-100/70">
             One Campus. One Platform.
@@ -89,7 +89,7 @@ export default function LoginPage() {
         </div>
 
         <p className="absolute bottom-8 z-10 text-xs text-blue-100/55">
-          © 2026 Kuppam Engineering College · Kuppam, Andhra Pradesh
+          © 2026 CampusLedger
         </p>
       </div>
 
@@ -98,21 +98,19 @@ export default function LoginPage() {
         <div className="w-full max-w-[420px] mx-auto">
           {/* Mobile Brand Header */}
           <div className="flex flex-col items-center text-center lg:hidden mb-8">
-            <div className="w-24 h-24 rounded-full bg-white p-2 shadow-md border-2 border-[#D4A843]/80 flex items-center justify-center overflow-hidden">
-              <img
-                src="/kec-logo.png"
-                alt="Kuppam Engineering College Logo"
-                className="w-full h-full object-contain"
-              />
-            </div>
+            <img
+              src="/mycampus-logo.svg"
+              alt="MYCAMPUS Logo"
+              className="w-20 h-20 rounded-2xl shadow-md"
+            />
             <p className="mt-3 text-2xl font-extrabold text-[#102A56] dark:text-white leading-none">
-              MY<span className="text-[#D4A843]">KEC</span>
+              MY<span className="text-[#D4A843]">CAMPUS</span>
             </p>
-            <p className="text-xs text-[#64748B] mt-1">Kuppam Engineering College</p>
+            <p className="text-xs text-[#64748B] mt-1">CampusLedger</p>
           </div>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
-            Sign in to MYKEC
+            Sign in to MYCAMPUS
           </h2>
           <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1">
             Choose your portal below to continue.
@@ -168,7 +166,7 @@ export default function LoginPage() {
                 <label className="text-xs font-semibold text-[#0F172A] dark:text-slate-200">Password</label>
                 <button
                   type="button"
-                  onClick={() => toast.info("Please contact the KEC ERP Helpdesk to reset your password.")}
+                  onClick={() => toast.info("Please contact the CampusLedger ERP Helpdesk to reset your password.")}
                   className="text-xs font-medium text-[#2563EB] hover:underline cursor-pointer"
                 >
                   Forgot password?

@@ -15,7 +15,7 @@ const DICT = {
     announcements: "Spotlight Announcements",
     searchPlaceholder: "Search...",
     signOut: "Sign Out",
-    demoBanner: "Demonstration Mode — Displaying synthetic academic data for Kuppam Engineering College",
+    demoBanner: "Demonstration Mode — Displaying synthetic academic data for CampusLedger",
   },
   te: {
     goodMorning: "శుభోదయం",
@@ -31,7 +31,7 @@ const DICT = {
     announcements: "ప్రధాన ప్రకటనలు",
     searchPlaceholder: "వెతకండి...",
     signOut: "సైన్ అవుట్",
-    demoBanner: "డెమో మోడ్ — కుప్పం ఇంజనీరింగ్ కాలేజీ సింథటిక్ డేటా చూపబడుతోంది",
+    demoBanner: "డెమో మోడ్ — CampusLedger సింథటిక్ డేటా చూపబడుతోంది",
   },
 } as const;
 
@@ -252,7 +252,7 @@ export const EN_TO_TE: Record<string, string> = {
   "Click a subject to view recent attendance dates": "ఇటీవలి హాజరు తేదీలను చూడటానికి సబ్జెక్ట్‌పై క్లిక్ చేయండి",
   "Red bars indicate subjects below minimum requirement": "ఎరుపు బార్లు కనీస హాజరు కంటే తక్కువ ఉన్న సబ్జెక్టులు",
   "Required Threshold": "అవసరమైన కనీస శాతం",
-  "KEC policy minimum": "KEC నియమం కనీస హాజరు",
+  "CampusLedger policy minimum": "CampusLedger నియమం కనీస హాజరు",
   "Low Attendance Subjects": "తక్కువ హాజరు సబ్జెక్టులు",
   "Below minimum": "కనీసం కంటే తక్కువ",
   "Credits Earned": "పొందిన క్రెడిట్లు",
@@ -349,7 +349,7 @@ export const EN_TO_TE: Record<string, string> = {
   "Recommendations": "సిఫార్సులు",
   "Feedback Centre": "అభిప్రాయ కేంద్రం",
   "Recent Feedback History": "ఇటీవలి అభిప్రాయాల చరిత్ర",
-  "KEC AI Assistant": "KEC AI సహాయకుడు",
+  "CampusLedger AI Assistant": "CampusLedger AI సహాయకుడు",
   "Notification Centre": "నోటిఫికేషన్ కేంద్రం",
   "Account Settings & Security": "ఖాతా సెట్టింగ్స్ & భద్రత",
   "Language & Localization": "భాష & ప్రాంతీయ సెట్టింగ్స్",
@@ -400,10 +400,10 @@ export const EN_TO_TE: Record<string, string> = {
   "Sun": "ఆది",
   "Search records...": "రికార్డులు వెతకండి...",
   "No matching records found.": "సరిపోయే రికార్డులు కనుగొనబడలేదు.",
-  "Loading MYKEC...": "MYKEC లోడ్ అవుతోంది...",
+  "Loading MYCAMPUS...": "MYCAMPUS లోడ్ అవుతోంది...",
 
   // Login Page
-  "Sign in to MYKEC": "MYKEC లో సైన్ ఇన్ చేయండి",
+  "Sign in to MYCAMPUS": "MYCAMPUS లో సైన్ ఇన్ చేయండి",
   "Choose your portal below to continue.": "కొనసాగడానికి క్రింది మీ పోర్టల్‌ను ఎంచుకోండి.",
   "Registration Number": "రిజిస్ట్రేషన్ సంఖ్య",
   "Employee ID": "ఉద్యోగి ID",
@@ -415,7 +415,7 @@ export const EN_TO_TE: Record<string, string> = {
   "Sign in as Faculty": "అధ్యాపకుడిగా సైన్ ఇన్ చేయండి",
   "Sign in as Parent": "తల్లిదండ్రులుగా సైన్ ఇన్ చేయండి",
   "One Campus. One Platform.": "ఒకే క్యాంపస్. ఒకే వేదిక.",
-  "Kuppam Engineering College": "కుప్పం ఇంజనీరింగ్ కాలేజీ",
+  "CampusLedger": "CampusLedger",
 };
 
 // Pattern-based translator for dynamic sentences (names, numbers, dates stay intact)

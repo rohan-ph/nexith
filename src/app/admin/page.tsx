@@ -128,7 +128,7 @@ export default function AdminPage() {
           <div className="p-5">
             <DataTable
               rows={data.users || []}
-              exportName="mykec-users.csv"
+              exportName="mycampus-users.csv"
               columns={[
                 { key: "loginId", label: "Login ID" },
                 { key: "name", label: "Name" },
@@ -148,7 +148,7 @@ export default function AdminPage() {
 
       {tab === "settings" && settingsForm && (
         <Card className="max-w-2xl">
-          <CardHeader title="Institution & Module Settings" subtitle="Changes take effect immediately across MYKEC" />
+          <CardHeader title="Institution & Module Settings" subtitle="Changes take effect immediately across MYCAMPUS" />
           <form onSubmit={saveSettings} className="p-5 space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
@@ -172,7 +172,7 @@ export default function AdminPage() {
               {[
                 { key: "irModuleEnabled", label: "Enable International Relations Module" },
                 { key: "walletEnabled", label: "Enable Student Campus Wallet" },
-                { key: "aiAssistantEnabled", label: "Enable KEC AI Assistant" },
+                { key: "aiAssistantEnabled", label: "Enable CampusLedger AI Assistant" },
               ].map((sw) => (
                 <label key={sw.key} className="flex items-center justify-between p-3 rounded-xl border border-[#E2E8F0] dark:border-slate-800 cursor-pointer">
                   <span className="text-xs font-medium">{sw.label}</span>
@@ -195,7 +195,7 @@ export default function AdminPage() {
           <div className="p-5">
             <DataTable
               rows={data.auditLogs || []}
-              exportName="mykec-audit-logs.csv"
+              exportName="mycampus-audit-logs.csv"
               columns={[
                 { key: "createdAt", label: "Time", render: (r) => formatDateShort(r.createdAt) },
                 { key: "action", label: "Action", render: (r) => <Badge tone="navy">{r.action}</Badge> },

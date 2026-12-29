@@ -28,7 +28,7 @@ export default function ParentAttendancePage() {
 
       <div className="grid sm:grid-cols-3 gap-5 mb-6">
         <StatCard label="Overall Attendance" value={`${kpis.attendance.percentage}%`} hint={`${kpis.totalPresent}/${kpis.totalClasses} classes`} tone={kpis.attendance.status === "LOW" ? "danger" : "success"} icon={<CheckCircle2 className="w-5 h-5" />} />
-        <StatCard label="Required Threshold" value={`${threshold}%`} hint="KEC policy minimum" tone="navy" icon={<CheckCircle2 className="w-5 h-5" />} />
+        <StatCard label="Required Threshold" value={`${threshold}%`} hint="CampusLedger policy minimum" tone="navy" icon={<CheckCircle2 className="w-5 h-5" />} />
         <StatCard label="Low Attendance Subjects" value={subjectAttendance.filter((c: any) => c.percentage < threshold).length} hint="Below minimum" tone={subjectAttendance.some((c: any) => c.percentage < threshold) ? "danger" : "success"} icon={<CheckCircle2 className="w-5 h-5" />} />
       </div>
 

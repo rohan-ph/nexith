@@ -20,8 +20,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "MYKEC — Kuppam Engineering College ERP",
-  description: "One Campus. One Platform. Centralized digital campus portal for Kuppam Engineering College.",
+  title: "MYCAMPUS — CampusLedger ERP",
+  description: "One Campus. One Platform. Centralized digital campus portal for CampusLedger.",
   manifest: "/manifest.json",
 };
 

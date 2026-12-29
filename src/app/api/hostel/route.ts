@@ -127,7 +127,7 @@ export async function PATCH(req: NextRequest) {
 
   if (action === "wardenReview") {
     const isApproved = decision === "APPROVED";
-    const qrToken = isApproved ? `KEC-PASS-${crypto.randomBytes(6).toString("hex").toUpperCase()}` : null;
+    const qrToken = isApproved ? `CL-PASS-${crypto.randomBytes(6).toString("hex").toUpperCase()}` : null;
     const qrExpiresAt = isApproved ? new Date(Date.now() + 3 * 24 * 3600 * 1000) : null;
     const updated = await prisma.hostelLeaveRequest.update({
       where: { id: String(id) },

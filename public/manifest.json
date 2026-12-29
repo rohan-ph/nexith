@@ -1,7 +1,7 @@
 {
-  "name": "MYKEC — Kuppam Engineering College",
-  "short_name": "MYKEC",
-  "description": "One Campus. One Platform. College ERP & Student Management Portal for Kuppam Engineering College.",
+  "name": "MYCAMPUS — CampusLedger",
+  "short_name": "MYCAMPUS",
+  "description": "One Campus. One Platform. College ERP & Student Management Portal for CampusLedger.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F8FAFC",

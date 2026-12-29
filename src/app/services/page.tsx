@@ -119,7 +119,7 @@ export default function ServicesPage() {
           <div className="p-5">
             <DataTable
               rows={data.requests || []}
-              exportName="kec-service-requests.csv"
+              exportName="campusledger-service-requests.csv"
               columns={[
                 { key: "applicationId", label: "Application ID" },
                 { key: "category", label: "Type", render: (r) => <Badge tone="blue">{r.category}</Badge> },
@@ -167,8 +167,8 @@ export default function ServicesPage() {
               <div className="flex items-center gap-3">
                 <KecLogo size={40} variant="light" />
                 <div>
-                  <p className="text-sm font-bold tracking-tight">KUPPAM ENGINEERING COLLEGE</p>
-                  <p className="text-[10px] text-[#D4A843] font-medium">MYKEC DIGITAL STUDENT ID</p>
+                  <p className="text-sm font-bold tracking-tight">CAMPUSLEDGER</p>
+                  <p className="text-[10px] text-[#D4A843] font-medium">MYCAMPUS DIGITAL STUDENT ID</p>
                 </div>
               </div>
             </div>

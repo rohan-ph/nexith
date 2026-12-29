@@ -24,8 +24,8 @@ export default function AssistantPage() {
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       role: "assistant",
-      text: "Hello! I'm the **MYKEC AI Assistant**. I answer questions strictly from your **authorized KEC database records** — I never invent grades, dates, or balances. Ask me anything below!",
-      sources: ["MYKEC Live DB"],
+      text: "Hello! I'm the **MYCAMPUS AI Assistant**. I answer questions strictly from your **authorized CampusLedger database records** — I never invent grades, dates, or balances. Ask me anything below!",
+      sources: ["MYCAMPUS Live DB"],
     },
   ]);
   const [input, setInput] = useState("");
@@ -56,8 +56,8 @@ export default function AssistantPage() {
   return (
     <PortalShell>
       <PageHeader
-        title="KEC AI Assistant"
-        subtitle="Answers retrieved live from your authorized MYKEC academic, exam, hostel & fee records"
+        title="CampusLedger AI Assistant"
+        subtitle="Answers retrieved live from your authorized MYCAMPUS academic, exam, hostel & fee records"
       />
 
       <Card className="max-w-3xl flex flex-col min-h-[520px]">
@@ -85,7 +85,7 @@ export default function AssistantPage() {
               >
                 {m.role === "assistant" && (
                   <p className="inline-flex items-center gap-1 text-[10px] font-bold text-[#D4A843] mb-1">
-                    <Sparkles className="w-3 h-3" /> MYKEC Assistant
+                    <Sparkles className="w-3 h-3" /> MYCAMPUS Assistant
                   </p>
                 )}
                 <p>{m.text.replaceAll("**", "")}</p>

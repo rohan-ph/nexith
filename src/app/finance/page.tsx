@@ -158,7 +158,7 @@ export default function FinancePage() {
         <div className="p-5">
           <DataTable
             rows={data.transactions || []}
-            exportName="kec-payment-receipts.csv"
+            exportName="campusledger-payment-receipts.csv"
             columns={[
               { key: "receiptNo", label: "Receipt No" },
               { key: "feeItem", label: "Fee Item", csvValue: (r) => r.feeItem?.title || "", render: (r) => r.feeItem?.title },

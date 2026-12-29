@@ -103,7 +103,7 @@ export function downloadICS(filename: string, events: { title: string; dayOfWeek
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//MYKEC//Kuppam Engineering College//EN",
+    "PRODID:-//MYCAMPUS//CampusLedger//EN",
     "CALSCALE:GREGORIAN",
   ];
 
@@ -112,7 +112,7 @@ export function downloadICS(filename: string, events: { title: string; dayOfWeek
     d.setDate(monday.getDate() + (ev.dayOfWeek - 1));
     lines.push(
       "BEGIN:VEVENT",
-      `UID:${crypto.randomUUID()}@mykec.edu.in`,
+      `UID:${crypto.randomUUID()}@mycampus.edu.in`,
       `SUMMARY:${ev.title}`,
       `LOCATION:${ev.room}`,
       `DTSTART:${formatDT(d, ev.startTime)}`,

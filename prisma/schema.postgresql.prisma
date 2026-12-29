@@ -1,6 +1,6 @@
-// Production PostgreSQL Mirror Schema for MYKEC
+// Production PostgreSQL Mirror Schema for MYCAMPUS
 // To deploy on PostgreSQL: copy this file over schema.prisma (or pass --schema)
-// and set DATABASE_URL="postgresql://user:pass@host:5432/mykec?schema=public".
+// and set DATABASE_URL="postgresql://user:pass@host:5432/mycampus?schema=public".
 // All models match prisma/schema.prisma with provider = "postgresql".
 
 generator client {

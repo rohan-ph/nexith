@@ -28,7 +28,7 @@ export default function FacultyStudentsPage() {
         <div className="p-5">
           <DataTable
             rows={data.students || []}
-            exportName="kec-faculty-students.csv"
+            exportName="campusledger-faculty-students.csv"
             columns={[
               { key: "regNo", label: "Reg No" },
               { key: "name", label: "Student Name" },

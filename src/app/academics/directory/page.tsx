@@ -26,7 +26,7 @@ export default function DirectoryPage() {
     <PortalShell>
       <PageHeader
         title="Departments, HOD & Faculty Directory"
-        subtitle="Academic leadership contacts, cabins, and office hours across KEC"
+        subtitle="Academic leadership contacts, cabins, and office hours across CampusLedger"
         action={<Input className="w-64 h-9 text-xs" placeholder="Search faculty or dept..." value={q} onChange={(e) => setQ(e.target.value)} />}
       />
 

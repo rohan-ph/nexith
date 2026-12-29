@@ -60,9 +60,9 @@ model AuditLog {
 
 model SystemSetting {
   id                  String   @id @default("default")
-  institutionName     String   @default("Kuppam Engineering College")
-  institutionShort    String   @default("KEC")
-  platformName        String   @default("MYKEC")
+  institutionName     String   @default("CampusLedger")
+  institutionShort    String   @default("CampusLedger")
+  platformName        String   @default("MYCAMPUS")
   tagline             String   @default("One Campus. One Platform.")
   currentAcademicYear String   @default("2026-27")
   currentSemester     String   @default("SEM-V")

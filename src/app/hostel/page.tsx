@@ -262,7 +262,7 @@ export default function HostelPage() {
         {qrOpen && (
           <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16A34A]">
-              <Building2 className="w-4 h-4" /> KEC Hostel Security Verification
+              <Building2 className="w-4 h-4" /> CampusLedger Hostel Security Verification
             </div>
             {qrImg && <img src={qrImg} alt="QR Gate Pass" className="mx-auto rounded-2xl border border-[#E2E8F0] p-2 bg-white" />}
             <p className="text-xs font-mono font-bold text-[#102A56] dark:text-blue-300">{qrOpen.qrToken}</p>

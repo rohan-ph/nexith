@@ -5,7 +5,7 @@ import crypto from "crypto";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding MYKEC (Kuppam Engineering College) database...");
+  console.log("Seeding MYCAMPUS (CampusLedger) database...");
 
   // Clear existing data in dependency order for idempotent re-seeding
   await prisma.auditLog.deleteMany();
@@ -63,9 +63,9 @@ async function main() {
   await prisma.systemSetting.create({
     data: {
       id: "default",
-      institutionName: "Kuppam Engineering College",
-      institutionShort: "KEC",
-      platformName: "MYKEC",
+      institutionName: "CampusLedger",
+      institutionShort: "CampusLedger",
+      platformName: "MYCAMPUS",
       tagline: "One Campus. One Platform.",
       currentAcademicYear: "2026-27",
       currentSemester: "SEM-V",
@@ -83,7 +83,7 @@ async function main() {
       code: "CSE",
       name: "Computer Science & Engineering",
       hodName: "Dr. S. Venkatesh",
-      hodEmail: "hod.cse@kec.edu.in",
+      hodEmail: "hod.cse@campusledger.edu.in",
       deanName: "Dr. R. Subramanian",
       block: "Academic Block A",
     },
@@ -93,7 +93,7 @@ async function main() {
       code: "ECE",
       name: "Electronics & Communication Engineering",
       hodName: "Dr. P. Kavitha",
-      hodEmail: "hod.ece@kec.edu.in",
+      hodEmail: "hod.ece@campusledger.edu.in",
       deanName: "Dr. R. Subramanian",
       block: "Academic Block B",
     },
@@ -103,7 +103,7 @@ async function main() {
       code: "AI&DS",
       name: "Artificial Intelligence & Data Science",
       hodName: "Dr. M. Pradeep",
-      hodEmail: "hod.aids@kec.edu.in",
+      hodEmail: "hod.aids@campusledger.edu.in",
       deanName: "Dr. R. Subramanian",
       block: "Innovation Block C",
     },
@@ -113,7 +113,7 @@ async function main() {
       code: "MECH",
       name: "Mechanical Engineering",
       hodName: "Dr. K. Suresh",
-      hodEmail: "hod.mech@kec.edu.in",
+      hodEmail: "hod.mech@campusledger.edu.in",
       deanName: "Dr. R. Subramanian",
       block: "Workshop Block D",
     },
@@ -126,19 +126,19 @@ async function main() {
   const studentUser = await prisma.user.create({
     data: {
       loginId: "24KE1A0501",
-      email: "aarav.reddy@mykec.edu.in",
+      email: "aarav.reddy@mycampus.edu.in",
       passwordHash,
       name: "Aarav Reddy",
       role: "STUDENT",
       phone: "+91 98480 11223",
-      backupCodes: JSON.stringify(["KEC-4821", "KEC-9034", "KEC-1152"]),
+      backupCodes: JSON.stringify(["CL-4821", "CL-9034", "CL-1152"]),
     },
   });
 
   const student2User = await prisma.user.create({
     data: {
       loginId: "24KE1A0502",
-      email: "divya.sri@mykec.edu.in",
+      email: "divya.sri@mycampus.edu.in",
       passwordHash,
       name: "Divya Sri K",
       role: "STUDENT",
@@ -149,7 +149,7 @@ async function main() {
   const student3User = await prisma.user.create({
     data: {
       loginId: "24KE1A0503",
-      email: "karthik.n@mykec.edu.in",
+      email: "karthik.n@mycampus.edu.in",
       passwordHash,
       name: "Karthik Nair",
       role: "STUDENT",
@@ -160,7 +160,7 @@ async function main() {
   const facultyUser = await prisma.user.create({
     data: {
       loginId: "FAC101",
-      email: "lakshmi.n@kec.edu.in",
+      email: "lakshmi.n@campusledger.edu.in",
       passwordHash,
       name: "Dr. Lakshmi Narayana",
       role: "FACULTY",
@@ -171,7 +171,7 @@ async function main() {
   const faculty2User = await prisma.user.create({
     data: {
       loginId: "FAC102",
-      email: "anitha.r@kec.edu.in",
+      email: "anitha.r@campusledger.edu.in",
       passwordHash,
       name: "Prof. Anitha Rao",
       role: "FACULTY",
@@ -182,7 +182,7 @@ async function main() {
   const mentorUser = await prisma.user.create({
     data: {
       loginId: "MEN201",
-      email: "ramesh.b@kec.edu.in",
+      email: "ramesh.b@campusledger.edu.in",
       passwordHash,
       name: "Dr. Ramesh Babu",
       role: "MENTOR",
@@ -193,7 +193,7 @@ async function main() {
   const hodUser = await prisma.user.create({
     data: {
       loginId: "HOD001",
-      email: "hod.cse@kec.edu.in",
+      email: "hod.cse@campusledger.edu.in",
       passwordHash,
       name: "Dr. S. Venkatesh",
       role: "HOD",
@@ -204,7 +204,7 @@ async function main() {
   const principalUser = await prisma.user.create({
     data: {
       loginId: "PRI001",
-      email: "principal@kec.edu.in",
+      email: "principal@campusledger.edu.in",
       passwordHash,
       name: "Dr. N. Chandrasekhar",
       role: "PRINCIPAL",
@@ -215,7 +215,7 @@ async function main() {
   const adminUser = await prisma.user.create({
     data: {
       loginId: "ADM001",
-      email: "admin@kec.edu.in",
+      email: "admin@campusledger.edu.in",
       passwordHash,
       name: "Srinivas Rao (ERP Admin)",
       role: "ADMIN",
@@ -237,7 +237,7 @@ async function main() {
   await prisma.user.create({
     data: {
       loginId: "EXM001",
-      email: "coe@kec.edu.in",
+      email: "coe@campusledger.edu.in",
       passwordHash,
       name: "Dr. K. Padmavathi",
       role: "EXAM_CONTROLLER",
@@ -248,7 +248,7 @@ async function main() {
   await prisma.user.create({
     data: {
       loginId: "ACC001",
-      email: "accounts@kec.edu.in",
+      email: "accounts@campusledger.edu.in",
       passwordHash,
       name: "Raghavendra M",
       role: "ACCOUNTS",
@@ -259,7 +259,7 @@ async function main() {
   await prisma.user.create({
     data: {
       loginId: "WRD001",
-      email: "warden@kec.edu.in",
+      email: "warden@campusledger.edu.in",
       passwordHash,
       name: "Mahesh Kumar",
       role: "HOSTEL_WARDEN",
@@ -270,7 +270,7 @@ async function main() {
   await prisma.user.create({
     data: {
       loginId: "LIB001",
-      email: "librarian@kec.edu.in",
+      email: "librarian@campusledger.edu.in",
       passwordHash,
       name: "Saritha Devi",
       role: "LIBRARIAN",
@@ -281,7 +281,7 @@ async function main() {
   await prisma.user.create({
     data: {
       loginId: "PLC001",
-      email: "placements@kec.edu.in",
+      email: "placements@campusledger.edu.in",
       passwordHash,
       name: "Vamsi Krishna",
       role: "PLACEMENT_OFFICER",
@@ -355,7 +355,7 @@ async function main() {
       dob: "2006-04-18",
       bloodGroup: "O+",
       gender: "Male",
-      address: "14-2-91, Palace Road, Kuppam, Chittoor District, AP - 517425",
+      address: "14-2-91, Palace Road, CampusLedger Main Campus",
       parentName: "Mohan Reddy",
       parentPhone: "+91 98480 99887",
       parentUserId: parentUser.id,
@@ -371,7 +371,7 @@ async function main() {
       messName: "South Indian Mess - Hall 1",
       admissionStatus: "VERIFIED",
       admissionDate: "2024-08-12",
-      busRoute: "Route 4 - Kuppam Town",
+      busRoute: "Route 4 - Main Town",
       minorTrack: "Minor in Artificial Intelligence",
       skills: "TypeScript, Python, React, SQL, Data Structures, Git",
     },
@@ -789,7 +789,7 @@ async function main() {
     { title: "SEM-V Instructional Days Begin", date: "2026-11-16", category: "INSTRUCTIONAL", description: "First day of Odd Semester classes" },
     { title: "Mid-I Examinations", date: "2027-01-11", endDate: "2027-01-16", category: "EXAM", description: "First internal assessment cycle" },
     { title: "Pongal / Sankranti Vacation", date: "2027-01-13", endDate: "2027-01-17", category: "HOLIDAY", description: "Festival holidays" },
-    { title: "KEC Innovate Hackathon 2027", date: "2027-01-29", endDate: "2027-01-30", category: "EVENT", description: "24-hour inter-collegiate hackathon" },
+    { title: "CampusLedger Innovate Hackathon 2027", date: "2027-01-29", endDate: "2027-01-30", category: "EVENT", description: "24-hour inter-collegiate hackathon" },
     { title: "Course Drop Deadline", date: "2027-02-05", category: "DEADLINE", description: "Last date for elective withdrawal" },
     { title: "Mid-II Examinations", date: "2027-03-08", endDate: "2027-03-13", category: "EXAM", description: "Second internal assessment cycle" },
     { title: "End Semester Examinations", date: "2027-04-05", endDate: "2027-04-20", category: "EXAM", description: "Final theory and lab exams" },
@@ -936,7 +936,7 @@ async function main() {
       studentId: student1.id,
       amount: 72000,
       method: "NETBANKING_SANDBOX",
-      receiptNo: "KEC-RCP-2026-1042",
+      receiptNo: "CL-RCP-2026-1042",
       gatewayRef: "SBX-TXN-88412",
       signature: crypto.createHash("sha256").update("seed-1").digest("hex"),
       status: "VERIFIED",
@@ -948,7 +948,7 @@ async function main() {
       studentId: student1.id,
       amount: 22000,
       method: "UPI_SANDBOX",
-      receiptNo: "KEC-RCP-2026-1098",
+      receiptNo: "CL-RCP-2026-1098",
       gatewayRef: "SBX-TXN-90211",
       signature: crypto.createHash("sha256").update("seed-2").digest("hex"),
       status: "VERIFIED",
@@ -964,21 +964,21 @@ async function main() {
 
   // Clubs & Campus Events
   const club1 = await prisma.club.create({
-    data: { name: "KEC Coding & AI Society", category: "TECHNICAL", coordinator: "Dr. Lakshmi Narayana", description: "Competitive programming, ML study jams, and open-source sprints." },
+    data: { name: "CampusLedger Coding & AI Society", category: "TECHNICAL", coordinator: "Dr. Lakshmi Narayana", description: "Competitive programming, ML study jams, and open-source sprints." },
   });
   await prisma.club.create({
-    data: { name: "KEC Cultural Collective", category: "CULTURAL", coordinator: "Prof. Anitha Rao", description: "Music, dance, drama, and annual cultural festival planning." },
+    data: { name: "CampusLedger Cultural Collective", category: "CULTURAL", coordinator: "Prof. Anitha Rao", description: "Music, dance, drama, and annual cultural festival planning." },
   });
   await prisma.club.create({
-    data: { name: "KEC Robotics & IoT Lab", category: "INNOVATION", coordinator: "Dr. K. Suresh", description: "Autonomous bots, drones, and embedded systems prototyping." },
+    data: { name: "CampusLedger Robotics & IoT Lab", category: "INNOVATION", coordinator: "Dr. K. Suresh", description: "Autonomous bots, drones, and embedded systems prototyping." },
   });
   await prisma.clubMembership.create({ data: { clubId: club1.id, studentId: student1.id } });
 
   const ev1 = await prisma.campusEvent.create({
     data: {
-      title: "KEC Innovate 2027 — 24-Hr Hackathon",
+      title: "CampusLedger Innovate 2027 — 24-Hr Hackathon",
       category: "HACKATHON",
-      clubName: "KEC Coding & AI Society",
+      clubName: "CampusLedger Coding & AI Society",
       description: "Build impactful civic-tech, healthcare, or sustainability prototypes in teams of 4.",
       venue: "Central Auditorium & Lab Block C",
       date: daysFromNow(14).toISOString().slice(0, 10),
@@ -992,7 +992,7 @@ async function main() {
     data: {
       title: "Full-Stack Web Engineering Workshop",
       category: "WORKSHOP",
-      clubName: "KEC Coding & AI Society",
+      clubName: "CampusLedger Coding & AI Society",
       description: "Hands-on session covering Next.js App Router, Prisma ORM, and API security.",
       venue: "Seminar Hall A-108",
       date: new Date().toISOString().slice(0, 10),
@@ -1004,9 +1004,9 @@ async function main() {
   });
   await prisma.campusEvent.create({
     data: {
-      title: "KEC Annual TechFest 2027",
+      title: "CampusLedger Annual TechFest 2027",
       category: "TECHNICAL",
-      clubName: "KEC Robotics & IoT Lab",
+      clubName: "CampusLedger Robotics & IoT Lab",
       description: "Paper presentations, robo-wars, circuit debugging, and project expo.",
       venue: "Main Campus Grounds",
       date: daysFromNow(32).toISOString().slice(0, 10),
@@ -1018,11 +1018,11 @@ async function main() {
   });
   await prisma.campusEvent.create({
     data: {
-      title: "KEC Cultural Carnival & Sports Meet",
+      title: "CampusLedger Cultural Carnival & Sports Meet",
       category: "CULTURAL",
-      clubName: "KEC Cultural Collective",
+      clubName: "CampusLedger Cultural Collective",
       description: "Inter-department tournaments, cultural performances, and awards ceremony.",
-      venue: "KEC Open Air Theatre",
+      venue: "CampusLedger Open Air Theatre",
       date: daysFromNow(-12).toISOString().slice(0, 10),
       time: "10:00 AM",
       deadline: daysFromNow(-16).toISOString().slice(0, 10),
@@ -1050,9 +1050,9 @@ async function main() {
   // Transport Routes
   await prisma.transportRoute.createMany({
     data: [
-      { routeNo: "R-01", name: "Chittoor — KEC Campus", stopsJson: JSON.stringify(["Chittoor Bus Stand", "Palamaner", "V Kota", "KEC Main Gate"]), timing: "07:15 AM - 08:50 AM", fee: 18000, seats: 48 },
-      { routeNo: "R-02", name: "Gudupalle — KEC Campus", stopsJson: JSON.stringify(["Gudupalle", "Shanthipuram", "Kuppam Cross", "KEC Main Gate"]), timing: "08:00 AM - 08:55 AM", fee: 11000, seats: 40 },
-      { routeNo: "R-04", name: "Kuppam Town — KEC Campus", stopsJson: JSON.stringify(["Kuppam Rly Station", "Palace Road", "RTC Complex", "KEC Main Gate"]), timing: "08:25 AM - 08:55 AM", fee: 8500, seats: 45 },
+      { routeNo: "R-01", name: "Chittoor — CampusLedger Campus", stopsJson: JSON.stringify(["Chittoor Bus Stand", "Palamaner", "V Kota", "CampusLedger Main Gate"]), timing: "07:15 AM - 08:50 AM", fee: 18000, seats: 48 },
+      { routeNo: "R-02", name: "Gudupalle — CampusLedger Campus", stopsJson: JSON.stringify(["Gudupalle", "Shanthipuram", "Campus Cross", "CampusLedger Main Gate"]), timing: "08:00 AM - 08:55 AM", fee: 11000, seats: 40 },
+      { routeNo: "R-04", name: "Main Town — CampusLedger Campus", stopsJson: JSON.stringify(["Central Station", "Palace Road", "RTC Complex", "CampusLedger Main Gate"]), timing: "08:25 AM - 08:55 AM", fee: 8500, seats: 45 },
     ],
   });
 
@@ -1060,7 +1060,7 @@ async function main() {
   await prisma.serviceRequest.createMany({
     data: [
       {
-        applicationId: "KEC-SVC-2026-0141",
+        applicationId: "CL-SVC-2026-0141",
         studentId: student1.id,
         category: "BONAFIDE",
         purpose: "Education Loan",
@@ -1071,7 +1071,7 @@ async function main() {
         remarks: "Signed by Academic Officer (Demo).",
       },
       {
-        applicationId: "KEC-SVC-2026-0192",
+        applicationId: "CL-SVC-2026-0192",
         studentId: student1.id,
         category: "INTERNSHIP_PERM",
         purpose: "Industrial Internship (8 Weeks)",
@@ -1089,7 +1089,7 @@ async function main() {
       studentId: student1.id,
       title: "Finalist — State Smart India Hackathon Internal Round",
       category: "HACKATHON",
-      issuer: "KEC Innovation Cell",
+      issuer: "CampusLedger Innovation Cell",
       date: "2026-09-14",
       verified: true,
     },
@@ -1109,7 +1109,7 @@ async function main() {
       mentorStatus: "APPROVED",
       wardenStatus: "APPROVED",
       status: "APPROVED",
-      qrToken: `KEC-PASS-${crypto.randomBytes(6).toString("hex").toUpperCase()}`,
+      qrToken: `CL-PASS-${crypto.randomBytes(6).toString("hex").toUpperCase()}`,
       qrExpiresAt: daysFromNow(7),
       remarks: "Verified with parent over phone.",
     },
@@ -1118,7 +1118,7 @@ async function main() {
     data: {
       studentId: student2.id,
       leaveType: "WEEKEND_OUTING",
-      visitingPlace: "Kuppam Town",
+      visitingPlace: "Main Town",
       fromDate: daysFromNow(2).toISOString().slice(0, 10),
       fromTime: "10:00",
       toDate: daysFromNow(2).toISOString().slice(0, 10),
@@ -1239,7 +1239,7 @@ async function main() {
     data: [
       { title: "SEM-V Mid-I Examination Schedule Published", content: "Detailed timetable and hall allocations for Mid-I are now available under Examinations.", category: "ACADEMICS", pinned: true, createdById: adminUser.id },
       { title: "Minimum 75% Attendance Reminder", content: "Students below the 75% threshold should meet their faculty mentor and check the Smart Attendance Calculator.", category: "ACADEMICS", pinned: true, createdById: hodUser.id },
-      { title: "KEC Innovate 2027 Hackathon Registrations Open", content: "Teams of 2–4 students can register via Events & Clubs before the deadline.", category: "EVENTS", pinned: true, createdById: facultyUser.id },
+      { title: "CampusLedger Innovate 2027 Hackathon Registrations Open", content: "Teams of 2–4 students can register via Events & Clubs before the deadline.", category: "EVENTS", pinned: true, createdById: facultyUser.id },
       { title: "Undergraduate Research Grant Call (2026-27)", content: "Submit capstone and IoT research proposals for seed funding review.", category: "RESEARCH", createdById: principalUser.id },
       { title: "Incubation Cell Prototype Demo Day", content: "Selected student teams will pitch hardware and SaaS MVPs to industry mentors.", category: "INNOVATION", createdById: facultyUser.id },
       { title: "Campus Library Extended Hours During Exams", content: "Central Library will stay open until 10:00 PM starting next Monday.", category: "GENERAL", createdById: adminUser.id },
@@ -1267,7 +1267,7 @@ async function main() {
   // Audit Log & Login History
   await prisma.auditLog.createMany({
     data: [
-      { userId: adminUser.id, action: "SEED_INITIALIZED", entity: "System", details: "Initial MYKEC synthetic dataset loaded" },
+      { userId: adminUser.id, action: "SEED_INITIALIZED", entity: "System", details: "Initial MYCAMPUS synthetic dataset loaded" },
       { userId: hodUser.id, action: "UPDATE_THRESHOLD", entity: "SystemSetting", details: "Confirmed 75% minimum attendance policy" },
       { userId: studentUser.id, action: "LEAVE_APPROVED", entity: "HostelLeaveRequest", details: "Home leave QR pass generated" },
     ],

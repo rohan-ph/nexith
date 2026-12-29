@@ -1,8 +1,8 @@
 {
-  "name": "mykec-erp",
+  "name": "mycampus-erp",
   "version": "1.0.0",
   "private": true,
-  "description": "MYKEC — One Campus. One Platform. Modern College ERP & Student Management Portal for Kuppam Engineering College (KEC).",
+  "description": "MYCAMPUS — One Campus. One Platform. Modern College ERP & Student Management Portal for CampusLedger.",
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",

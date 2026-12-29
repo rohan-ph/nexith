@@ -1,7 +1,7 @@
-# 🎓 MYKEC - Kuppam Engineering College ERP
+# 🎓 MYCAMPUS - CampusLedger ERP
 
 <div align="center">
-  <img src="public/kec-logo.png" alt="Kuppam Engineering College Logo" width="180" />
+  <img src="public/mycampus-logo.svg" alt="MYCAMPUS Logo" width="160" />
 
   <br /><br />
 
@@ -41,7 +41,7 @@
 - **Smart Attendance Calculator:** Subject-wise tracking with expandable date history, configurable minimum threshold (75%), discrepancy reporting, and predictive calculator showing how many classes to attend or can safely miss.
 - **Timetable, Courses & Assignments:** Weekly grid and mobile daily timeline with `.ics` calendar export and print/PDF support, consolidated course materials/question bank, curriculum & R23 regulations, course registration/wishlist, and digital assignment upload tracking.
 - **Exams, Finance & Digital ID:** Examination schedules, seating, weighted marks, grade history, SGPA/CGPA charts, what-if CGPA predictor, server-verified HMAC sandbox fee payments with wallet/receipts, centralized service requests (bonafide, transcripts, NOC), and printable Digital Student ID.
-- **Hostel QR Pass & Campus Life:** Multi-stage leave workflow (`Student → Mentor → Warden`) generating verifiable scannable QR gate passes with expiry and revocation, weekly mess menu, maintenance complaints, events & clubs, library OPAC/renewals, anonymous feedback, and a DB-grounded KEC AI Assistant.
+- **Hostel QR Pass & Campus Life:** Multi-stage leave workflow (`Student → Mentor → Warden`) generating verifiable scannable QR gate passes with expiry and revocation, weekly mess menu, maintenance complaints, events & clubs, library OPAC/renewals, anonymous feedback, and a DB-grounded CampusLedger AI Assistant.
 
 ### 👨‍🏫 Faculty Portal (`/faculty`)
 - **Fast Attendance Marking:** Dedicated batch attendance screen with course/date/slot selectors, `All Present` / `All Absent` quick actions, student search, and `PRESENT` / `ABSENT` / `OD` toggles persisting directly to student and parent views.
@@ -127,7 +127,7 @@ npm run start
 Development defaults to zero-config SQLite (`prisma/dev.db`). To deploy on PostgreSQL:
 
 1. Switch `provider = "postgresql"` in `prisma/schema.prisma` (see `prisma/schema.postgresql.prisma`).
-2. Set `DATABASE_URL="postgresql://user:pass@host:5432/mykec?schema=public"` in `.env`.
+2. Set `DATABASE_URL="postgresql://user:pass@host:5432/mycampus?schema=public"` in `.env`.
 3. Set a strong random `AUTH_SECRET` and configure S3-compatible private object storage (see `.env.example`).
 4. Run `npx prisma migrate dev --name init && npm run db:seed`.
 

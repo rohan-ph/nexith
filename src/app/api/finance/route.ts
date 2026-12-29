@@ -81,8 +81,8 @@ export async function POST(req: NextRequest) {
 
     // Server-side HMAC verification token (sandbox gateway simulation)
     const gatewayRef = `SBX-TXN-${Date.now().toString().slice(-6)}`;
-    const receiptNo = `KEC-RCP-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const secret = process.env.PAYMENT_SANDBOX_SECRET || "mykec-sandbox-secret";
+    const receiptNo = `CL-RCP-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const secret = process.env.PAYMENT_SANDBOX_SECRET || "mycampus-sandbox-secret";
     const signature = crypto
       .createHmac("sha256", secret)
       .update(`${gatewayRef}|${fee.id}|${payAmt}|${studentId}`)

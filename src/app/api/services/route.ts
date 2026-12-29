@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
       GRIEVANCE: "Grievance Cell",
       HELPDESK: "IT & ERP Support",
     };
-    const appId = `KEC-SVC-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const appId = `CL-SVC-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     const reqRec = await prisma.serviceRequest.create({
       data: {
         applicationId: appId,

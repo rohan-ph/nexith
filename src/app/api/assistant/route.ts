@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   const settings = await prisma.systemSetting.findUnique({ where: { id: "default" } });
   if (settings && !settings.aiAssistantEnabled) {
     return NextResponse.json({
-      answer: "The KEC AI Assistant is currently disabled by the administrator.",
+      answer: "The CampusLedger AI Assistant is currently disabled by the administrator.",
       sources: [],
     });
   }
@@ -214,7 +214,7 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json({
-    answer: `I can look up your **authorized MYKEC records** in real time. Try asking:\n- "What is my next class?"\n- "What is my attendance in Data Structures?"\n- "How many classes should I attend to reach ${threshold}%?"\n- "When is my next examination?"\n- "Which assignments are pending?"\n- "What is my outstanding fee balance?"\n- "What is my current CGPA?"`,
-    sources: ["MYKEC Knowledge Router"],
+    answer: `I can look up your **authorized MYCAMPUS records** in real time. Try asking:\n- "What is my next class?"\n- "What is my attendance in Data Structures?"\n- "How many classes should I attend to reach ${threshold}%?"\n- "When is my next examination?"\n- "Which assignments are pending?"\n- "What is my outstanding fee balance?"\n- "What is my current CGPA?"`,
+    sources: ["MYCAMPUS Knowledge Router"],
   });
 }

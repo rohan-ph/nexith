@@ -114,7 +114,7 @@ export default function ExaminationsPage() {
           <div className="p-5">
             <DataTable
               rows={data.schedules || []}
-              exportName="kec-exam-schedule.csv"
+              exportName="campusledger-exam-schedule.csv"
               columns={[
                 { key: "date", label: "Date", render: (r) => formatDateShort(r.date) },
                 { key: "course", label: "Course", csvValue: (r) => `${r.course.code} ${r.course.title}`, render: (r) => <span className="font-semibold">{r.course.code} — {r.course.title}</span> },
@@ -134,7 +134,7 @@ export default function ExaminationsPage() {
           <div className="p-5">
             <DataTable
               rows={data.results || []}
-              exportName="kec-grade-history.csv"
+              exportName="campusledger-grade-history.csv"
               columns={[
                 { key: "semesterCode", label: "Semester" },
                 { key: "course", label: "Course", csvValue: (r) => `${r.course.code} ${r.course.title}`, render: (r) => <span className="font-semibold">{r.course.code} — {r.course.title}</span> },
@@ -245,9 +245,9 @@ export default function ExaminationsPage() {
             <ShieldAlert className="w-4 h-4" /> Examination Code of Conduct & Online Exam Guidelines
           </div>
           <ul className="list-disc pl-5 space-y-1.5">
-            <li>Carry a valid Digital or Physical KEC Student ID and Hall Ticket to every examination hall.</li>
+            <li>Carry a valid Digital or Physical CampusLedger Student ID and Hall Ticket to every examination hall.</li>
             <li>Electronic smartwatches, phones, and unauthorized notes are strictly prohibited inside exam venues.</li>
-            <li>Minimum attendance threshold (configured by KEC Admin) is mandatory to appear for end-semester examinations.</li>
+            <li>Minimum attendance threshold (configured by CampusLedger Admin) is mandatory to appear for end-semester examinations.</li>
             <li>Online comprehensive assessments follow automated proctoring checks and stable broadband prerequisites.</li>
             <li>Grading formula: R23 10-point scale (O=10, A=9, B+=8, B=7, C=6, D=5, F=0), configurable per regulation.</li>
           </ul>

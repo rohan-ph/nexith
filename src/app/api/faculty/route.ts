@@ -374,7 +374,7 @@ export async function POST(req: NextRequest) {
         mentorStatus: d.decision,
         wardenStatus: d.decision,
         status: isApproved ? "APPROVED" : "REJECTED",
-        qrToken: isApproved ? `KEC-PASS-${crypto.randomBytes(6).toString("hex").toUpperCase()}` : null,
+        qrToken: isApproved ? `CL-PASS-${crypto.randomBytes(6).toString("hex").toUpperCase()}` : null,
         qrExpiresAt: isApproved ? new Date(Date.now() + 3 * 24 * 3600 * 1000) : null,
         remarks: d.remarks || `Reviewed by ${session.name}`,
       },

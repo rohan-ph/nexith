@@ -89,7 +89,7 @@ export default function LibraryPage() {
           <div className="p-5">
             <DataTable
               rows={data.books || []}
-              exportName="kec-library-catalog.csv"
+              exportName="campusledger-library-catalog.csv"
               columns={[
                 { key: "title", label: "Title" },
                 { key: "author", label: "Author" },

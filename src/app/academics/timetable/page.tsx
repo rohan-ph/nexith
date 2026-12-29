@@ -55,7 +55,7 @@ export default function TimetablePage() {
               size="sm"
               onClick={() =>
                 downloadICS(
-                  "mykec-timetable.ics",
+                  "mycampus-timetable.ics",
                   slots.map((s) => ({
                     title: `${s.courseCode} - ${s.courseTitle}`,
                     dayOfWeek: s.dayOfWeek,
