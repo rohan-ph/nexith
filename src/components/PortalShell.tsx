@@ -113,9 +113,9 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     if (user?.role === "PARENT") {
       return [
         { href: "/parent", icon: Home, label: "Home" },
-        { href: "/parent#attendance", icon: CheckCircle2, label: "Attend." },
-        { href: "/parent#results", icon: Award, label: "Results" },
-        { href: "/parent#fees", icon: Wallet, label: "Fees" },
+        { href: "/parent/attendance", icon: CheckCircle2, label: "Attend." },
+        { href: "/parent/results", icon: Award, label: "Results" },
+        { href: "/parent/fees", icon: Wallet, label: "Fees" },
       ];
     }
     return [

@@ -78,18 +78,18 @@ export const PARENT_NAV: NavSection[] = [
     title: "Ward Overview",
     items: [
       { id: "p-home", label: "Dashboard", labelTe: "డాష్‌బోర్డ్", href: "/parent", icon: "LayoutDashboard" },
-      { id: "p-att", label: "Attendance Report", labelTe: "హాజరు నివేదిక", href: "/parent#attendance", icon: "CheckCircle2" },
-      { id: "p-exams", label: "Results & Grades", labelTe: "ఫలితాలు", href: "/parent#results", icon: "Award" },
-      { id: "p-asg", label: "Assignments", labelTe: "అసైన్‌మెంట్లు", href: "/parent#assignments", icon: "FileUp" },
-      { id: "p-tt", label: "Class Timetable", labelTe: "టైమ్ టేబుల్", href: "/parent#timetable", icon: "Calendar" },
+      { id: "p-att", label: "Attendance Report", labelTe: "హాజరు నివేదిక", href: "/parent/attendance", icon: "CheckCircle2" },
+      { id: "p-exams", label: "Results & Grades", labelTe: "ఫలితాలు", href: "/parent/results", icon: "Award" },
+      { id: "p-asg", label: "Assignments", labelTe: "అసైన్‌మెంట్లు", href: "/parent/assignments", icon: "FileUp" },
+      { id: "p-tt", label: "Class Timetable", labelTe: "టైమ్ టేబుల్", href: "/parent/timetable", icon: "Calendar" },
     ],
   },
   {
     title: "Fees & Welfare",
     items: [
-      { id: "p-fees", label: "Fees & Payments", labelTe: "ఫీజులు", href: "/parent#fees", icon: "Wallet" },
-      { id: "p-hostel", label: "Hostel & Leave Log", labelTe: "హాస్టల్", href: "/parent#hostel", icon: "Building2" },
-      { id: "p-contact", label: "Mentor & Notices", labelTe: "మెంటర్", href: "/parent#mentor", icon: "Users" },
+      { id: "p-fees", label: "Fees & Payments", labelTe: "ఫీజులు", href: "/parent/fees", icon: "Wallet" },
+      { id: "p-hostel", label: "Hostel & Leave Log", labelTe: "హాస్టల్", href: "/parent/hostel", icon: "Building2" },
+      { id: "p-contact", label: "Mentor & Notices", labelTe: "మెంటర్", href: "/parent/mentor", icon: "Users" },
     ],
   },
 ];
