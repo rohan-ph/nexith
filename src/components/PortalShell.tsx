@@ -5,19 +5,19 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
+  Award,
   Bell,
   BookOpen,
-  Briefcase,
   Building2,
   Calendar,
   CalendarDays,
+  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
   FileSpreadsheet,
-  FolderCheck,
-  Globe,
+  FileUp,
   GraduationCap,
   HelpCircle,
   Home,
@@ -25,13 +25,12 @@ import {
   LayoutDashboard,
   Library,
   LogOut,
+  Megaphone,
   Menu,
   MessageSquareHeart,
   Moon,
-  Pin,
   Search,
   Settings,
-  ShieldCheck,
   Sparkles,
   Sun,
   User,
@@ -39,9 +38,8 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { BOTTOM_NAV_ITEMS, NAV_ITEMS, NavItem } from "@/lib/navigation";
+import { BOTTOM_NAV_ITEMS, getNavSectionsForRole, NavItem } from "@/lib/navigation";
 import { ROLE_LABELS } from "@/lib/constants";
-import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useApp } from "./AppContext";
 import { KecLogo } from "./KecLogo";
@@ -49,47 +47,34 @@ import { CommandPalette } from "./CommandPalette";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   LayoutDashboard,
-  GraduationCap,
-  ShieldCheck,
-  Users,
-  BookOpen,
-  FileSpreadsheet,
-  FolderCheck,
-  Wallet,
+  CheckCircle2,
+  Calendar,
   CalendarDays,
-  Globe,
-  ClipboardList,
+  FileUp,
+  BookOpen,
+  Award,
+  Users,
+  Wallet,
   Building2,
-  MessageSquareHeart,
-  Briefcase,
-  Library,
+  ClipboardList,
   Sparkles,
-  HelpCircle,
+  Library,
+  MessageSquareHeart,
+  FileSpreadsheet,
+  Megaphone,
+  GraduationCap,
   Settings,
+  HelpCircle,
 };
 
 export function PortalShell({ children }: { children: React.ReactNode }) {
-  const {
-    user,
-    settings,
-    unreadCount,
-    loading,
-    lang,
-    setLang,
-    pinnedRoutes,
-    togglePin,
-    setCommandOpen,
-    logout,
-  } = useApp();
-
+  const { user, unreadCount, loading, lang, setLang, setCommandOpen, logout } = useApp();
   const pathname = usePathname();
   const router = useRouter();
   const { theme, setTheme } = useTheme();
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [navSearch, setNavSearch] = useState("");
-  const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({ academics: true });
   const [profileOpen, setProfileOpen] = useState(false);
 
   useEffect(() => {
@@ -103,95 +88,69 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     setProfileOpen(false);
   }, [pathname]);
 
-  const visibleNav = useMemo(() => {
-    const role = user?.role || "STUDENT";
-    const term = navSearch.trim().toLowerCase();
-    return NAV_ITEMS.filter((item) => {
-      if (item.id === "international" && settings && !settings.irModuleEnabled && role !== "ADMIN") {
-        return false;
-      }
-      if (item.id === "assistant" && settings && !settings.aiAssistantEnabled && role !== "ADMIN") {
-        return false;
-      }
-      if (item.roles && !item.roles.includes(role)) return false;
-      if (!term) return true;
-      return (
-        item.label.toLowerCase().includes(term) ||
-        item.children?.some((c) => c.label.toLowerCase().includes(term))
-      );
-    });
-  }, [user?.role, settings, navSearch]);
+  const sections = useMemo(() => getNavSectionsForRole(user?.role), [user?.role]);
 
-  const breadcrumb = useMemo(() => {
+  const currentTitle = useMemo(() => {
+    for (const sec of sections) {
+      for (const item of sec.items) {
+        if (item.href === pathname) return item.label;
+      }
+    }
     const parts = pathname.split("/").filter(Boolean);
-    if (parts.length === 0) return "Dashboard";
-    return parts.map((p) => p.charAt(0).toUpperCase() + p.slice(1).replaceAll("-", " ")).join(" / ");
-  }, [pathname]);
+    if (!parts.length) return "Dashboard";
+    return parts[parts.length - 1].replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  }, [pathname, sections]);
+
+  const mobileTabs = useMemo(() => {
+    if (user?.role === "FACULTY") {
+      return [
+        { href: "/faculty", icon: Home, label: "Home" },
+        { href: "/faculty/attendance", icon: CheckCircle2, label: "Attend." },
+        { href: "/faculty/assignments", icon: FileUp, label: "Tasks" },
+        { href: "/faculty/marks", icon: FileSpreadsheet, label: "Marks" },
+      ];
+    }
+    if (user?.role === "PARENT") {
+      return [
+        { href: "/parent", icon: Home, label: "Home" },
+        { href: "/parent#attendance", icon: CheckCircle2, label: "Attend." },
+        { href: "/parent#results", icon: Award, label: "Results" },
+        { href: "/parent#fees", icon: Wallet, label: "Fees" },
+      ];
+    }
+    return [
+      { href: "/", icon: Home, label: "Home" },
+      { href: "/academics/attendance", icon: CheckCircle2, label: "Attend." },
+      { href: "/academics/timetable", icon: Calendar, label: "Timetable" },
+      { href: "/notifications", icon: Bell, label: "Alerts" },
+    ];
+  }, [user?.role]);
+
+  const roleBadgeColor =
+    user?.role === "FACULTY"
+      ? "bg-amber-50 text-[#9b761f] border-amber-200 dark:bg-amber-950/50 dark:text-[#D4A843] dark:border-amber-800/60"
+      : user?.role === "PARENT"
+      ? "bg-emerald-50 text-[#15803D] border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60"
+      : "bg-blue-50 text-[#1D4ED8] border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60";
 
   if (loading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1220]">
         <div className="flex flex-col items-center gap-3">
-          <KecLogo size={48} />
-          <p className="text-sm font-medium text-[#64748B]">Loading MYKEC Portal...</p>
+          <KecLogo size={44} />
+          <p className="text-sm font-medium text-[#64748B]">Loading MYKEC...</p>
         </div>
       </div>
     );
   }
 
-  const renderNavItem = (item: NavItem) => {
+  const renderItem = (item: NavItem) => {
     const Icon = ICON_MAP[item.icon] || LayoutDashboard;
     const isActive =
-      item.href === "/"
-        ? pathname === "/"
-        : pathname === item.href ||
-          (item.children?.some((c) => pathname.startsWith(c.href)) ?? false) ||
-          pathname.startsWith(item.href + "/");
-    const isOpen = openMenus[item.id] ?? isActive;
+      item.href === "/" || item.href === "/faculty" || item.href === "/parent"
+        ? pathname === item.href
+        : pathname === item.href.split("#")[0] && !item.href.includes("#");
     const label = lang === "te" ? item.labelTe : item.label;
-
-    if (item.children && !collapsed) {
-      return (
-        <div key={item.id}>
-          <button
-            onClick={() => setOpenMenus((prev) => ({ ...prev, [item.id]: !isOpen }))}
-            className={cn(
-              "w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition cursor-pointer",
-              isActive
-                ? "bg-[#102A56]/8 text-[#102A56] dark:bg-blue-500/15 dark:text-blue-200"
-                : "text-[#475569] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70"
-            )}
-          >
-            <span className="flex items-center gap-2.5 min-w-0">
-              <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-[#2563EB]" : "text-[#64748B]")} />
-              <span className="truncate">{label}</span>
-            </span>
-            <ChevronDown className={cn("w-3.5 h-3.5 shrink-0 transition-transform", isOpen && "rotate-180")} />
-          </button>
-          {isOpen && (
-            <div className="ml-6 mt-1 pl-3 border-l border-[#E2E8F0] dark:border-slate-800 space-y-0.5">
-              {item.children.map((child) => {
-                const cActive = pathname === child.href;
-                return (
-                  <Link
-                    key={child.href}
-                    href={child.href}
-                    className={cn(
-                      "block px-2.5 py-1.5 rounded-lg text-[12.5px] transition",
-                      cActive
-                        ? "bg-[#2563EB] text-white font-medium"
-                        : "text-[#64748B] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
-                    )}
-                  >
-                    {lang === "te" && child.labelTe ? child.labelTe : child.label}
-                  </Link>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      );
-    }
 
     return (
       <Link
@@ -199,11 +158,11 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
         href={item.href}
         title={collapsed ? label : undefined}
         className={cn(
-          "flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition",
+          "flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-colors",
           collapsed && "justify-center px-2",
           isActive
             ? "bg-[#102A56] text-white dark:bg-[#2563EB] shadow-xs"
-            : "text-[#475569] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70"
+            : "text-[#475569] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-[#0F172A] dark:hover:text-white"
         )}
       >
         <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-white" : "text-[#64748B]")} />
@@ -214,17 +173,16 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
 
   const sidebarContent = (
     <div className="flex flex-col h-full">
-      {/* Brand */}
       <div className={cn("h-16 px-4 flex items-center gap-3 border-b border-[#E2E8F0] dark:border-slate-800", collapsed && "justify-center px-2")}>
-        <Link href="/" className="flex items-center gap-2.5 min-w-0">
+        <Link href={user.role === "FACULTY" ? "/faculty" : user.role === "PARENT" ? "/parent" : "/"} className="flex items-center gap-2.5 min-w-0">
           <KecLogo size={34} />
           {!collapsed && (
             <div className="min-w-0">
               <p className="text-[15px] font-bold tracking-tight text-[#102A56] dark:text-white leading-none">
                 MY<span className="text-[#D4A843]">KEC</span>
               </p>
-              <p className="text-[10px] text-[#64748B] dark:text-slate-400 truncate mt-1">
-                Kuppam Engg. College
+              <p className="text-[10px] font-medium text-[#64748B] dark:text-slate-400 mt-1 truncate">
+                {ROLE_LABELS[user.role] || user.role} Portal
               </p>
             </div>
           )}
@@ -236,58 +194,26 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
         )}
       </div>
 
-      {/* Nav search */}
-      {!collapsed && (
-        <div className="px-3 pt-3 pb-1">
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2" />
-            <input
-              value={navSearch}
-              onChange={(e) => setNavSearch(e.target.value)}
-              placeholder="Filter menu..."
-              className="w-full h-8 pl-8 pr-2.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-900 border border-transparent focus:border-[#2563EB] focus:bg-white dark:focus:bg-slate-950 focus:outline-none transition"
-            />
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        {sections.map((section) => (
+          <div key={section.title}>
+            {!collapsed && (
+              <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+                {section.title}
+              </p>
+            )}
+            <div className="space-y-0.5">{section.items.map(renderItem)}</div>
           </div>
-        </div>
-      )}
-
-      {/* Pinned */}
-      {!collapsed && pinnedRoutes.length > 0 && !navSearch && (
-        <div className="px-3 pt-3">
-          <p className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8]">
-            Pinned
-          </p>
-          <div className="flex flex-wrap gap-1 px-1">
-            {pinnedRoutes.slice(0, 4).map((href) => {
-              const label = href.split("/").filter(Boolean).pop()?.replaceAll("-", " ") || "Home";
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-[#475569] dark:text-slate-300 hover:bg-[#102A56] hover:text-white transition capitalize"
-                >
-                  <Pin className="w-2.5 h-2.5" />
-                  {label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Main Nav */}
-      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
-        {visibleNav.map(renderNavItem)}
+        ))}
       </nav>
 
-      {/* Bottom */}
-      <div className="p-3 border-t border-[#E2E8F0] dark:border-slate-800 space-y-1">
-        {BOTTOM_NAV_ITEMS.map(renderNavItem)}
+      <div className="p-3 border-t border-[#E2E8F0] dark:border-slate-800 space-y-0.5">
+        {BOTTOM_NAV_ITEMS.map(renderItem)}
         <button
           onClick={logout}
           title={collapsed ? "Sign Out" : undefined}
           className={cn(
-            "w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#DC2626] hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer",
+            "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#DC2626] hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer",
             collapsed && "justify-center px-2"
           )}
         >
@@ -298,15 +224,13 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     </div>
   );
 
-  const isPinned = pinnedRoutes.includes(pathname);
-
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-[#0B1220]">
       {/* Desktop Sidebar */}
       <aside
         className={cn(
           "hidden lg:flex flex-col shrink-0 border-r border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#0F172A] transition-all duration-200 sticky top-0 h-screen",
-          collapsed ? "w-[72px]" : "w-[260px]"
+          collapsed ? "w-[76px]" : "w-[252px]"
         )}
       >
         {sidebarContent}
@@ -323,7 +247,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-slate-950/40" onClick={() => setMobileOpen(false)} />
-          <aside className="relative w-[270px] max-w-[85vw] bg-white dark:bg-[#0F172A] h-full shadow-2xl">
+          <aside className="relative w-[272px] max-w-[85vw] bg-white dark:bg-[#0F172A] h-full shadow-2xl">
             {sidebarContent}
           </aside>
         </div>
@@ -331,8 +255,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Bar */}
-        <header className="sticky top-0 z-30 h-16 px-4 lg:px-6 border-b border-[#E2E8F0] dark:border-slate-800 bg-white/90 dark:bg-[#0F172A]/90 backdrop-blur-md flex items-center justify-between gap-3 no-print">
+        <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0] dark:border-slate-800 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-sm flex items-center justify-between gap-4 no-print">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
@@ -341,46 +264,31 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="hidden sm:block min-w-0">
-              <p className="text-[11px] font-medium text-[#64748B] dark:text-slate-400">
-                MYKEC Portal / <span className="text-[#0F172A] dark:text-white">{breadcrumb}</span>
-              </p>
-            </div>
-            <button
-              onClick={() => setCommandOpen(true)}
-              className="hidden md:flex items-center gap-2 h-9 px-3 rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs text-[#64748B] hover:border-slate-300 dark:hover:border-slate-600 w-56 lg:w-72 transition cursor-pointer"
-            >
-              <Search className="w-3.5 h-3.5" />
-              <span className="truncate flex-1 text-left">{t(lang, "searchPlaceholder")}</span>
-              <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700">
-                Ctrl K
-              </kbd>
-            </button>
+            <span className="text-sm font-semibold text-[#0F172A] dark:text-white truncate">{currentTitle}</span>
+            <span className={cn("hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border", roleBadgeColor)}>
+              {ROLE_LABELS[user.role] || user.role}
+            </span>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <span className="hidden xl:inline-flex items-center px-2.5 py-1 rounded-full bg-[#102A56]/6 dark:bg-blue-500/15 text-[11px] font-semibold text-[#102A56] dark:text-blue-200 border border-[#102A56]/10">
-              {settings?.currentSemester || "SEM-V"} · {settings?.currentAcademicYear || "2026-27"}
-            </span>
-
+          <div className="flex items-center gap-2">
             <button
-              onClick={() => togglePin(pathname)}
-              title={isPinned ? "Unpin page" : "Pin page to sidebar"}
-              className={cn(
-                "p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer",
-                isPinned ? "text-[#D4A843]" : "text-[#64748B]"
-              )}
+              onClick={() => setCommandOpen(true)}
+              className="hidden md:flex items-center gap-2 h-9 px-3 rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs text-[#64748B] hover:border-slate-300 w-48 lg:w-60 transition cursor-pointer"
             >
-              <Pin className="w-4 h-4" />
+              <Search className="w-3.5 h-3.5" />
+              <span className="flex-1 text-left">Search...</span>
+              <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700">
+                ⌘K
+              </kbd>
             </button>
 
             <button
               onClick={() => setLang(lang === "en" ? "te" : "en")}
               title="Toggle English / Telugu"
-              className="inline-flex items-center gap-1 h-8 px-2.5 rounded-xl border border-[#E2E8F0] dark:border-slate-700 text-[11px] font-semibold text-[#475569] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex items-center gap-1 h-9 px-2.5 rounded-xl border border-[#E2E8F0] dark:border-slate-700 text-[11px] font-semibold text-[#475569] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
               <Languages className="w-3.5 h-3.5" />
-              {lang === "en" ? "తెలుగు" : "EN"}
+              <span className="hidden sm:inline">{lang === "en" ? "తెలుగు" : "EN"}</span>
             </button>
 
             <button
@@ -404,34 +312,31 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
               )}
             </Link>
 
-            <div className="relative">
+            <div className="relative pl-1">
               <button
                 onClick={() => setProfileOpen((o) => !o)}
-                className="flex items-center gap-2 pl-2 pr-2.5 py-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                className="flex items-center gap-2 pr-2 pl-1 py-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
               >
                 <div className="h-8 w-8 rounded-full bg-[#102A56] text-white text-xs font-bold flex items-center justify-center">
                   {user.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}
                 </div>
-                <div className="hidden sm:block text-left">
-                  <p className="text-xs font-semibold text-[#0F172A] dark:text-white leading-none">{user.name}</p>
-                  <p className="text-[10px] text-[#64748B] dark:text-slate-400 mt-0.5">
-                    {ROLE_LABELS[user.role] || user.role}
-                  </p>
-                </div>
+                <span className="hidden xl:inline text-xs font-semibold text-[#0F172A] dark:text-white">{user.name}</span>
                 <ChevronDown className="w-3.5 h-3.5 text-[#64748B] hidden sm:block" />
               </button>
 
               {profileOpen && (
                 <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#111A2E] shadow-xl p-1.5 z-50">
                   <div className="px-3 py-2 border-b border-[#E2E8F0] dark:border-slate-800 mb-1">
-                    <p className="text-xs font-semibold text-[#0F172A] dark:text-white">{user.loginId}</p>
-                    <p className="text-[11px] text-[#64748B] truncate">{user.email}</p>
+                    <p className="text-xs font-semibold text-[#0F172A] dark:text-white">{user.name}</p>
+                    <p className="text-[11px] text-[#64748B] truncate">{user.loginId} · {ROLE_LABELS[user.role]}</p>
                   </div>
-                  <Link href="/services?tab=profile" className="flex items-center gap-2 px-3 py-2 text-xs rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <User className="w-3.5 h-3.5" /> Profile & Digital ID
-                  </Link>
+                  {user.role === "STUDENT" && (
+                    <Link href="/services?tab=id" className="flex items-center gap-2 px-3 py-2 text-xs rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+                      <User className="w-3.5 h-3.5" /> Digital Student ID
+                    </Link>
+                  )}
                   <Link href="/settings" className="flex items-center gap-2 px-3 py-2 text-xs rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <Settings className="w-3.5 h-3.5" /> Account Settings
+                    <Settings className="w-3.5 h-3.5" /> Settings
                   </Link>
                   <button
                     onClick={logout}
@@ -445,28 +350,14 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        {/* Subtle Demo Data Banner */}
-        <div className="px-4 lg:px-6 py-1.5 bg-[#102A56]/[0.03] dark:bg-blue-950/20 border-b border-[#E2E8F0] dark:border-slate-800/80 text-[11px] text-[#64748B] dark:text-slate-400 flex items-center justify-between gap-2 no-print">
-          <span>
-            <strong className="text-[#102A56] dark:text-blue-300">KEC Demo Environment:</strong> {t(lang, "demoBanner")}
-          </span>
-          <span className="hidden sm:inline font-medium text-[#D4A843]">One Campus. One Platform.</span>
-        </div>
-
-        {/* Main Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-7 pb-28 lg:pb-8 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-28 lg:pb-10 max-w-[1280px] w-full mx-auto">
           {children}
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Role-aware Mobile Bottom Navigation */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-16 border-t border-[#E2E8F0] dark:border-slate-800 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md grid grid-cols-5 no-print">
-        {[
-          { href: "/", icon: Home, label: "Home" },
-          { href: "/academics/attendance", icon: BookOpen, label: "Academics" },
-          { href: "/academics/timetable", icon: Calendar, label: "Timetable" },
-          { href: "/notifications", icon: Bell, label: "Alerts" },
-        ].map((item) => {
+        {mobileTabs.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href;
           return (

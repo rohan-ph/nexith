@@ -3,19 +3,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
-export type Role =
-  | "STUDENT"
-  | "FACULTY"
-  | "HOD"
-  | "PRINCIPAL"
-  | "ADMIN"
-  | "PARENT"
-  | "EXAM_CONTROLLER"
-  | "ACCOUNTS"
-  | "HOSTEL_WARDEN"
-  | "MENTOR"
-  | "LIBRARIAN"
-  | "PLACEMENT_OFFICER";
+export type Role = "STUDENT" | "FACULTY" | "PARENT";
 
 export interface SessionPayload {
   userId: string;
@@ -146,24 +134,9 @@ export function checkRateLimit(key: string, maxAttempts = 20, windowMs = 60_000)
 export function getRoleHomeRoute(role: Role): string {
   switch (role) {
     case "FACULTY":
-    case "MENTOR":
       return "/faculty";
-    case "HOD":
-    case "PRINCIPAL":
-    case "ADMIN":
-      return "/admin";
     case "PARENT":
       return "/parent";
-    case "EXAM_CONTROLLER":
-      return "/examinations";
-    case "ACCOUNTS":
-      return "/finance";
-    case "HOSTEL_WARDEN":
-      return "/hostel";
-    case "LIBRARIAN":
-      return "/library";
-    case "PLACEMENT_OFFICER":
-      return "/placements";
     default:
       return "/";
   }

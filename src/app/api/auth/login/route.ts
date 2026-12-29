@@ -53,13 +53,16 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    if (!user || !user.active) {
-      return NextResponse.json({ error: "Invalid credentials or inactive account." }, { status: 401 });
+    if (!user || !user.active || !["STUDENT", "FACULTY", "PARENT"].includes(user.role)) {
+      return NextResponse.json(
+        { error: "Only Student, Faculty, and Parent accounts are enabled on this portal." },
+        { status: 401 }
+      );
     }
 
     if (role && role !== "ANY" && user.role !== role) {
       return NextResponse.json(
-        { error: `This ID belongs to the ${user.role} role, not ${role}.` },
+        { error: `This ID belongs to the ${user.role} portal, not ${role}.` },
         { status: 401 }
       );
     }

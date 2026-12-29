@@ -236,7 +236,7 @@ const actionSchema = z.discriminatedUnion("action", [
 ]);
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["STUDENT", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT"]);
   if (error || !session) return error;
 
   const studentId = session.studentProfileId;

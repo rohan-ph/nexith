@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getAuthorizedStudentProfileId, logAudit, requireApiAuth } from "@/lib/auth";
 
 export async function GET() {
-  const { session, error } = await requireApiAuth(["STUDENT", "HOSTEL_WARDEN", "MENTOR", "ADMIN", "PRINCIPAL", "PARENT"]);
+  const { session, error } = await requireApiAuth(["STUDENT", "FACULTY", "PARENT"]);
   if (error || !session) return error;
 
   const isApprover = ["HOSTEL_WARDEN", "MENTOR", "ADMIN", "PRINCIPAL"].includes(session.role);
@@ -60,7 +60,7 @@ const postSchema = z.discriminatedUnion("action", [
 ]);
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["STUDENT", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT"]);
   if (error || !session) return error;
 
   const studentId = session.studentProfileId || (await prisma.studentProfile.findFirst({ select: { id: true } }))?.id;
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["MENTOR", "HOSTEL_WARDEN", "ADMIN", "PRINCIPAL"]);
+  const { session, error } = await requireApiAuth(["FACULTY"]);
   if (error || !session) return error;
 
   const { action, id, decision, remarks } = await req.json();

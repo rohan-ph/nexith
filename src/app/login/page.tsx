@@ -3,24 +3,37 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Eye, EyeOff, HelpCircle, Lock, Megaphone, ShieldCheck, UserCheck } from "lucide-react";
+import { BookOpen, Eye, EyeOff, GraduationCap, Lock, Users } from "lucide-react";
 import { KecLogo } from "@/components/KecLogo";
-import { Button, Input, Select } from "@/components/ui";
-import { DEMO_ACCOUNTS, ROLE_LABELS } from "@/lib/constants";
+import { Button, Input } from "@/components/ui";
+import { DEMO_ACCOUNTS } from "@/lib/constants";
 import { useApp } from "@/components/AppContext";
+
+const ROLE_ICONS = {
+  STUDENT: GraduationCap,
+  FACULTY: BookOpen,
+  PARENT: Users,
+} as const;
 
 export default function LoginPage() {
   const router = useRouter();
   const { refreshSession } = useApp();
 
-  const [role, setRole] = useState("ANY");
+  const [role, setRole] = useState<"STUDENT" | "FACULTY" | "PARENT">("STUDENT");
   const [loginId, setLoginId] = useState("24KE1A0501");
   const [password, setPassword] = useState("Password@123");
   const [showPwd, setShowPwd] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showDemo, setShowDemo] = useState(true);
+
+  const selectRole = (r: "STUDENT" | "FACULTY" | "PARENT") => {
+    setRole(r);
+    const acc = DEMO_ACCOUNTS.find((a) => a.role === r);
+    if (acc) setLoginId(acc.loginId);
+    setPassword("Password@123");
+    setError(null);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,31 +61,22 @@ export default function LoginPage() {
     }
   };
 
-  const quickFill = (id: string, targetRole: string) => {
-    setLoginId(id);
-    setRole(targetRole);
-    setPassword("Password@123");
-    setError(null);
-  };
-
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-[#F8FAFC] dark:bg-[#0B1220]">
-      {/* Left Institutional Panel */}
-      <div className="relative hidden lg:flex lg:col-span-6 xl:col-span-7 flex-col justify-between p-10 xl:p-14 bg-[#102A56] text-white overflow-hidden">
-        {/* Subtle Architectural Grid Accent */}
+      {/* Left Institutional Brand Panel */}
+      <div className="relative hidden lg:flex lg:col-span-6 flex-col justify-between p-12 xl:p-16 bg-[#102A56] text-white overflow-hidden">
         <div
-          className="absolute inset-0 opacity-[0.07]"
+          className="absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
+              "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
           }}
         />
-        <div className="absolute -bottom-32 -right-24 w-96 h-96 rounded-full bg-[#2563EB]/25 blur-3xl" />
-        <div className="absolute top-16 right-16 w-64 h-64 rounded-full bg-[#D4A843]/15 blur-3xl" />
+        <div className="absolute -bottom-28 -right-24 w-96 h-96 rounded-full bg-[#2563EB]/25 blur-3xl" />
 
         <div className="relative z-10 flex items-center gap-3.5">
-          <KecLogo size={46} variant="light" />
+          <KecLogo size={44} variant="light" />
           <div>
             <p className="text-xl font-bold tracking-tight">
               MY<span className="text-[#D4A843]">KEC</span>
@@ -81,44 +85,45 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="relative z-10 max-w-xl my-auto py-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-[#D4A843] mb-5">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Unified Digital Campus Platform
-          </span>
-          <h1 className="text-4xl xl:text-[42px] font-bold tracking-tight leading-[1.12]">
-            One Campus.<br />One Platform.
+        <div className="relative z-10 max-w-lg my-auto">
+          <h1 className="text-4xl font-bold tracking-tight leading-[1.14]">
+            One Campus.<br />Three Focused Portals.
           </h1>
-          <p className="mt-4 text-[15px] text-blue-100/80 leading-relaxed">
-            Manage academics, attendance, examinations, fees, hostel requests, library records,
-            and campus services from a single role-secured portal built for students, faculty,
-            parents, and leadership.
+          <p className="mt-4 text-sm text-blue-100/80 leading-relaxed">
+            A calm, organized portal where every role sees exactly what matters — no clutter, no confusion.
           </p>
 
           <div className="mt-8 space-y-3">
-            <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
-              <Megaphone className="w-4 h-4 text-[#D4A843] mt-0.5 shrink-0" />
-              <div>
-                <p className="text-xs font-semibold">Semester Portal Notice (Demo)</p>
-                <p className="text-xs text-blue-100/75 mt-0.5">
-                  Replace this panel with official campus photographs and live institutional notices during deployment.
-                </p>
-              </div>
-            </div>
+            {[
+              { icon: GraduationCap, title: "Student Portal", desc: "Attendance & calculator, timetable, assignments, marks, fees, and hostel leave passes." },
+              { icon: BookOpen, title: "Faculty Portal", desc: "Mark attendance, post assignment questions, grade submissions, upload notes, and enter exam marks." },
+              { icon: Users, title: "Parent Portal", desc: "Complete real-time view of your ward’s attendance, grades, assignments, fees, and hostel logs." },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.06] border border-white/10">
+                  <div className="h-9 w-9 rounded-xl bg-[#D4A843]/20 text-[#D4A843] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold">{item.title}</p>
+                    <p className="text-xs text-blue-100/75 mt-0.5 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between text-xs text-blue-100/60">
-          <span>© 2026 Kuppam Engineering College</span>
-          <span>MYKEC ERP · Role-Based Access</span>
-        </div>
+        <p className="relative z-10 text-xs text-blue-100/55">
+          © 2026 Kuppam Engineering College · Demo environment with synthetic records
+        </p>
       </div>
 
-      {/* Right Login Form */}
-      <div className="lg:col-span-6 xl:col-span-5 flex flex-col justify-center px-6 py-10 sm:px-12">
-        <div className="w-full max-w-md mx-auto">
-          {/* Mobile Brand Header */}
-          <div className="flex lg:hidden items-center gap-3 mb-7">
+      {/* Right Clean Login Form */}
+      <div className="lg:col-span-6 flex flex-col justify-center px-6 py-10 sm:px-12">
+        <div className="w-full max-w-[420px] mx-auto">
+          <div className="flex lg:hidden items-center gap-3 mb-8">
             <KecLogo size={40} />
             <div>
               <p className="text-lg font-bold text-[#102A56] dark:text-white leading-none">
@@ -129,13 +134,36 @@ export default function LoginPage() {
           </div>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
-            Welcome Back
+            Sign in to MYKEC
           </h2>
           <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1">
-            Sign in with your college Registration Number or Employee ID.
+            Choose your portal below to continue.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+          {/* 3 Clean Role Selector Cards */}
+          <div className="grid grid-cols-3 gap-2.5 mt-6">
+            {DEMO_ACCOUNTS.map((acc) => {
+              const Icon = ROLE_ICONS[acc.role as keyof typeof ROLE_ICONS];
+              const active = role === acc.role;
+              return (
+                <button
+                  key={acc.role}
+                  type="button"
+                  onClick={() => selectRole(acc.role as "STUDENT" | "FACULTY" | "PARENT")}
+                  className={`flex flex-col items-center gap-1.5 py-3.5 px-2 rounded-2xl border transition cursor-pointer ${
+                    active
+                      ? "border-[#102A56] bg-[#102A56] text-white shadow-sm dark:border-[#2563EB] dark:bg-[#2563EB]"
+                      : "border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#111A2E] text-[#475569] dark:text-slate-300 hover:border-slate-300"
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                  <span className="text-xs font-semibold">{acc.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             {error && (
               <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-xs font-medium text-[#DC2626] dark:text-red-300">
                 {error}
@@ -144,38 +172,22 @@ export default function LoginPage() {
 
             <div>
               <label className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1.5">
-                Portal Role
-              </label>
-              <Select value={role} onChange={(e) => setRole(e.target.value)}>
-                <option value="ANY">Auto-detect Role from ID</option>
-                {Object.entries(ROLE_LABELS).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </Select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1.5">
-                Registration Number / Employee ID
+                {role === "STUDENT" ? "Registration Number" : role === "FACULTY" ? "Employee ID" : "Parent ID"}
               </label>
               <Input
                 value={loginId}
                 onChange={(e) => setLoginId(e.target.value)}
-                placeholder="e.g., 24KE1A0501 or FAC101"
+                placeholder={role === "STUDENT" ? "24KE1A0501" : role === "FACULTY" ? "FAC101" : "PAR501"}
                 required
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-[#0F172A] dark:text-slate-200">
-                  Password
-                </label>
+                <label className="text-xs font-semibold text-[#0F172A] dark:text-slate-200">Password</label>
                 <button
                   type="button"
-                  onClick={() => toast.info("Contact IT ERP Helpdesk (admin@kec.edu.in) or use demo password: Password@123")}
+                  onClick={() => toast.info("Demo password for all 3 portals: Password@123")}
                   className="text-xs font-medium text-[#2563EB] hover:underline cursor-pointer"
                 >
                   Forgot password?
@@ -186,7 +198,6 @@ export default function LoginPage() {
                   type={showPwd ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password"
                   required
                   className="pr-10"
                 />
@@ -194,70 +205,36 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => setShowPwd((s) => !s)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0F172A] cursor-pointer"
-                  aria-label="Toggle password visibility"
+                  aria-label="Toggle password"
                 >
                   {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-1">
+            <div className="flex items-center justify-between">
               <label className="inline-flex items-center gap-2 text-xs text-[#475569] dark:text-slate-300 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-slate-300 text-[#102A56]"
+                  className="rounded border-slate-300"
                 />
-                Remember me on this device
+                Keep me signed in
               </label>
               <span className="inline-flex items-center gap-1 text-[11px] text-[#64748B]">
-                <Lock className="w-3 h-3" /> Encrypted Session
+                <Lock className="w-3 h-3" /> Encrypted
               </span>
             </div>
 
             <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-              {submitting ? "Signing in..." : "Sign In to MYKEC"}
+              {submitting ? "Signing in..." : `Sign in as ${role === "STUDENT" ? "Student" : role === "FACULTY" ? "Faculty" : "Parent"}`}
             </Button>
           </form>
 
-          {/* Synthetic Demo Accounts Switcher */}
-          <div className="mt-7 rounded-2xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#111A2E] overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setShowDemo((s) => !s)}
-              className="w-full px-4 py-2.5 flex items-center justify-between text-xs font-semibold text-[#102A56] dark:text-blue-300 bg-slate-50 dark:bg-slate-900/60 cursor-pointer"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <UserCheck className="w-3.5 h-3.5 text-[#D4A843]" />
-                Demo Accounts (All 12 Roles · Password@123)
-              </span>
-              <span className="text-[11px] text-[#64748B]">{showDemo ? "Hide" : "Show"}</span>
-            </button>
-            {showDemo && (
-              <div className="p-3 grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto">
-                {DEMO_ACCOUNTS.map((acc) => (
-                  <button
-                    key={acc.loginId}
-                    type="button"
-                    onClick={() => quickFill(acc.loginId, acc.role)}
-                    className={`text-left px-2.5 py-2 rounded-xl border text-[11px] transition cursor-pointer ${
-                      loginId === acc.loginId
-                        ? "border-[#2563EB] bg-blue-50/70 dark:bg-blue-950/40"
-                        : "border-[#E2E8F0] dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50"
-                    }`}
-                  >
-                    <p className="font-semibold text-[#0F172A] dark:text-white truncate">{acc.loginId}</p>
-                    <p className="text-[10px] text-[#64748B] truncate">{ROLE_LABELS[acc.role]}</p>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="mt-5 flex items-center justify-center gap-1.5 text-xs text-[#64748B]">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Need help signing in? Contact KEC ERP Support Desk.</span>
+          <div className="mt-6 p-3.5 rounded-2xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#111A2E] text-[11px] text-[#64748B] space-y-1">
+            <p className="font-semibold text-[#0F172A] dark:text-white">Demo Credentials (Password: <code className="text-[#102A56] dark:text-blue-300">Password@123</code>)</p>
+            <p>Student: <strong>24KE1A0501</strong> · Faculty: <strong>FAC101</strong> · Parent: <strong>PAR501</strong></p>
           </div>
         </div>
       </div>

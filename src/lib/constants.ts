@@ -1,31 +1,31 @@
 export const ROLE_LABELS: Record<string, string> = {
   STUDENT: "Student",
   FACULTY: "Faculty",
-  HOD: "Head of Department",
-  PRINCIPAL: "Principal",
-  ADMIN: "Administrator",
   PARENT: "Parent / Guardian",
-  EXAM_CONTROLLER: "Examination Controller",
-  ACCOUNTS: "Accounts Department",
-  HOSTEL_WARDEN: "Hostel Warden",
-  MENTOR: "Mentor / Proctor",
-  LIBRARIAN: "Librarian",
-  PLACEMENT_OFFICER: "Placement Officer",
 };
 
 export const DEMO_ACCOUNTS = [
-  { role: "STUDENT", loginId: "24KE1A0501", label: "Student (Aarav Reddy)" },
-  { role: "FACULTY", loginId: "FAC101", label: "Faculty (Dr. Lakshmi Narayana)" },
-  { role: "MENTOR", loginId: "MEN201", label: "Mentor / Proctor" },
-  { role: "HOD", loginId: "HOD001", label: "HOD - CSE" },
-  { role: "PRINCIPAL", loginId: "PRI001", label: "Principal" },
-  { role: "ADMIN", loginId: "ADM001", label: "System Administrator" },
-  { role: "PARENT", loginId: "PAR501", label: "Parent (Ward: 24KE1A0501)" },
-  { role: "EXAM_CONTROLLER", loginId: "EXM001", label: "Exam Controller" },
-  { role: "ACCOUNTS", loginId: "ACC001", label: "Accounts Dept" },
-  { role: "HOSTEL_WARDEN", loginId: "WRD001", label: "Hostel Warden" },
-  { role: "LIBRARIAN", loginId: "LIB001", label: "Librarian" },
-  { role: "PLACEMENT_OFFICER", loginId: "PLC001", label: "Placement Officer" },
+  {
+    role: "STUDENT",
+    loginId: "24KE1A0501",
+    label: "Student",
+    name: "Aarav Reddy",
+    meta: "B.Tech CSE · Sem V · Sec A",
+  },
+  {
+    role: "FACULTY",
+    loginId: "FAC101",
+    label: "Faculty",
+    name: "Dr. Lakshmi Narayana",
+    meta: "Professor & Mentor · Dept. of CSE",
+  },
+  {
+    role: "PARENT",
+    loginId: "PAR501",
+    label: "Parent",
+    name: "Mohan Reddy",
+    meta: "Ward: Aarav Reddy (24KE1A0501)",
+  },
 ];
 
 export const BONAFIDE_PURPOSES = [

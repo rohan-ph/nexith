@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getAuthorizedStudentProfileId, requireApiAuth } from "@/lib/auth";
 
 export async function GET() {
-  const { session, error } = await requireApiAuth(["STUDENT", "HOD", "PRINCIPAL", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT", "FACULTY"]);
   if (error || !session) return error;
 
   const isAdmin = ["HOD", "PRINCIPAL", "ADMIN"].includes(session.role);
@@ -43,7 +43,7 @@ const schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["STUDENT", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT"]);
   if (error || !session) return error;
 
   const body = await req.json();

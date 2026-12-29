@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { logAudit, requireApiAuth } from "@/lib/auth";
 
 export async function GET() {
-  const { session, error } = await requireApiAuth(["ADMIN", "PRINCIPAL", "HOD"]);
+  const { session, error } = await requireApiAuth(["FACULTY"]);
   if (error || !session) return error;
 
   const [
@@ -108,7 +108,7 @@ const createUserSchema = z.object({
 });
 
 export async function PATCH(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["ADMIN", "PRINCIPAL"]);
+  const { session, error } = await requireApiAuth(["FACULTY"]);
   if (error || !session) return error;
 
   const body = await req.json();
@@ -133,7 +133,7 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["ADMIN"]);
+  const { session, error } = await requireApiAuth(["FACULTY"]);
   if (error || !session) return error;
 
   const body = await req.json();

@@ -64,7 +64,7 @@ const createSchema = z.discriminatedUnion("action", [
 ]);
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["STUDENT", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT"]);
   if (error || !session) return error;
 
   const studentId = session.studentProfileId || (await prisma.studentProfile.findFirst({ select: { id: true } }))?.id;
@@ -130,7 +130,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["ADMIN", "HOD", "PRINCIPAL", "MENTOR"]);
+  const { session, error } = await requireApiAuth(["FACULTY"]);
   if (error || !session) return error;
 
   const { id, status, remarks } = await req.json();

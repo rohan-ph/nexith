@@ -5,7 +5,7 @@ import { getAuthorizedStudentProfileId, logAudit, requireApiAuth } from "@/lib/a
 import { safeJsonParse } from "@/lib/utils";
 
 export async function GET() {
-  const { session, error } = await requireApiAuth(["STUDENT", "PLACEMENT_OFFICER", "HOD", "PRINCIPAL", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT", "FACULTY"]);
   if (error || !session) return error;
 
   const isOfficer = ["PLACEMENT_OFFICER", "HOD", "PRINCIPAL", "ADMIN"].includes(session.role);
@@ -59,7 +59,7 @@ const schema = z.discriminatedUnion("action", [
 ]);
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["STUDENT", "PLACEMENT_OFFICER", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT", "FACULTY"]);
   if (error || !session) return error;
 
   const body = await req.json();

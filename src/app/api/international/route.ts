@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getAuthorizedStudentProfileId, logAudit, requireApiAuth } from "@/lib/auth";
 
 export async function GET() {
-  const { session, error } = await requireApiAuth(["STUDENT", "HOD", "PRINCIPAL", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT", "FACULTY"]);
   if (error || !session) return error;
 
   const settings = await prisma.systemSetting.findUnique({ where: { id: "default" } });
@@ -29,7 +29,7 @@ const schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["STUDENT", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT"]);
   if (error || !session) return error;
 
   const studentId = session.studentProfileId || (await prisma.studentProfile.findFirst({ select: { id: true } }))?.id;

@@ -3,21 +3,22 @@
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search, X } from "lucide-react";
-import { ALL_SEARCHABLE_ROUTES } from "@/lib/navigation";
+import { getSearchableRoutesForRole } from "@/lib/navigation";
 import { useApp } from "./AppContext";
 
 export function CommandPalette() {
-  const { commandOpen, setCommandOpen } = useApp();
+  const { commandOpen, setCommandOpen, user } = useApp();
   const [q, setQ] = useState("");
   const router = useRouter();
 
+  const routes = useMemo(() => getSearchableRoutesForRole(user?.role), [user?.role]);
   const matches = useMemo(() => {
     const term = q.trim().toLowerCase();
-    if (!term) return ALL_SEARCHABLE_ROUTES.slice(0, 12);
-    return ALL_SEARCHABLE_ROUTES.filter(
+    if (!term) return routes.slice(0, 10);
+    return routes.filter(
       (r) => r.label.toLowerCase().includes(term) || r.group.toLowerCase().includes(term)
-    ).slice(0, 14);
-  }, [q]);
+    ).slice(0, 12);
+  }, [q, routes]);
 
   if (!commandOpen) return null;
 
@@ -27,6 +28,9 @@ export function CommandPalette() {
       onClick={() => setCommandOpen(false)}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Quick Search"
         className="w-full max-w-lg rounded-2xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#111A2E] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -36,7 +40,7 @@ export function CommandPalette() {
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Jump to any MYKEC page or feature..."
+            placeholder="Jump to any page..."
             className="flex-1 bg-transparent text-sm text-[#0F172A] dark:text-white placeholder:text-[#94A3B8] focus:outline-none"
           />
           <button
@@ -68,10 +72,6 @@ export function CommandPalette() {
               </button>
             ))
           )}
-        </div>
-        <div className="px-4 py-2 border-t border-[#E2E8F0] dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-[11px] text-[#64748B] flex items-center justify-between">
-          <span>Tip: Press Ctrl + K anytime to search</span>
-          <span>ESC to close</span>
         </div>
       </div>
     </div>

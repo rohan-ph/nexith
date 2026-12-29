@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getAuthorizedStudentProfileId, logAudit, requireApiAuth } from "@/lib/auth";
 
 export async function GET() {
-  const { session, error } = await requireApiAuth(["STUDENT", "PARENT", "ACCOUNTS", "ADMIN", "PRINCIPAL"]);
+  const { session, error } = await requireApiAuth(["STUDENT", "PARENT", "FACULTY"]);
   if (error || !session) return error;
 
   let studentId = await getAuthorizedStudentProfileId(session);
@@ -50,7 +50,7 @@ const schema = z.discriminatedUnion("action", [
 ]);
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireApiAuth(["STUDENT", "ACCOUNTS", "ADMIN"]);
+  const { session, error } = await requireApiAuth(["STUDENT"]);
   if (error || !session) return error;
 
   const studentId = session.studentProfileId || (await prisma.studentProfile.findFirst({ select: { id: true } }))?.id;
