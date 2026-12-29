@@ -1,0 +1,746 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  loginId      String   @unique
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   // STUDENT | FACULTY | HOD | PRINCIPAL | ADMIN | PARENT | EXAM_CONTROLLER | ACCOUNTS | HOSTEL_WARDEN | MENTOR | LIBRARIAN | PLACEMENT_OFFICER
+  phone        String?
+  avatarUrl    String?
+  language     String   @default("en")
+  active       Boolean  @default(true)
+  mfaEnabled   Boolean  @default(false)
+  backupCodes  String?  // JSON array
+  lastLoginAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  studentProfile StudentProfile? @relation("StudentUser")
+  parentWards    StudentProfile[] @relation("ParentUser")
+  facultyProfile FacultyProfile?
+  loginHistory   LoginHistory[]
+  auditLogs      AuditLog[]
+  notifications  Notification[]
+  sentMessages   Message[] @relation("SentMessages")
+  recvMessages   Message[] @relation("ReceivedMessages")
+  announcements  Announcement[]
+  preferences    DashboardPreference?
+}
+
+model LoginHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ipAddress String   @default("127.0.0.1")
+  userAgent String   @default("Web Browser")
+  status    String   @default("SUCCESS")
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String
+  entity     String
+  entityId   String?
+  details    String?
+  ipAddress  String   @default("127.0.0.1")
+  createdAt  DateTime @default(now())
+}
+
+model SystemSetting {
+  id                  String   @id @default("default")
+  institutionName     String   @default("Kuppam Engineering College")
+  institutionShort    String   @default("KEC")
+  platformName        String   @default("MYKEC")
+  tagline             String   @default("One Campus. One Platform.")
+  currentAcademicYear String   @default("2026-27")
+  currentSemester     String   @default("SEM-V")
+  regulation          String   @default("R23")
+  attendanceThreshold Int      @default(75)
+  irModuleEnabled     Boolean  @default(true)
+  walletEnabled       Boolean  @default(true)
+  aiAssistantEnabled  Boolean  @default(true)
+  updatedAt           DateTime @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  category  String   // ACADEMIC | EXAM | FINANCE | HOSTEL | EVENT | SERVICE | SYSTEM
+  link      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Department {
+  id        String           @id @default(cuid())
+  code      String           @unique
+  name      String
+  hodName   String
+  hodEmail  String
+  deanName  String
+  block     String
+  students  StudentProfile[]
+  faculty   FacultyProfile[]
+  courses   Course[]
+}
+
+model StudentProfile {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  user                 User     @relation("StudentUser", fields: [userId], references: [id], onDelete: Cascade)
+  regNo                String   @unique
+  departmentId         String
+  department           Department @relation(fields: [departmentId], references: [id])
+  program              String   @default("B.Tech")
+  semester             Int      @default(5)
+  semesterCode         String   @default("SEM-V")
+  section              String   @default("A")
+  batchYear            Int      @default(2024)
+  cgpa                 Float    @default(0)
+  totalCreditsRequired Int      @default(160)
+  earnedCredits        Int      @default(0)
+  dob                  String?
+  bloodGroup           String?
+  gender               String?
+  address              String?
+  parentName           String?
+  parentPhone          String?
+  parentUserId         String?
+  parentUser           User?    @relation("ParentUser", fields: [parentUserId], references: [id], onDelete: SetNull)
+  mentorId             String?
+  mentor               FacultyProfile? @relation("MentorStudents", fields: [mentorId], references: [id], onDelete: SetNull)
+  bankName             String?
+  bankAccountMasked    String?
+  ifsc                 String?
+  apaarId              String?
+  scholarshipName      String?
+  isHosteller          Boolean  @default(true)
+  hostelBlock          String?
+  roomNo               String?
+  messName             String?
+  admissionStatus      String   @default("VERIFIED")
+  admissionDate        String?
+  busRoute             String?
+  minorTrack           String?
+
+  enrollments           Enrollment[]
+  submissions           AssignmentSubmission[]
+  examResults           ExamResult[]
+  examRegistrations     ExamRegistration[]
+  revaluations          RevaluationRequest[]
+  attendanceDiscrep     AttendanceDiscrepancy[]
+  admissionDocs         AdmissionDocument[]
+  feeItems              FeeItem[]
+  payments              PaymentTransaction[]
+  wallet                WalletAccount?
+  refunds               RefundRequest[]
+  eventRegistrations    EventRegistration[]
+  eventProposals        EventProposal[]
+  clubMemberships       ClubMembership[]
+  internationalRequests InternationalRequest[]
+  serviceRequests       ServiceRequest[]
+  achievements          Achievement[]
+  hostelLeaves          HostelLeaveRequest[]
+  hostelComplaints      HostelComplaint[]
+  messChanges           MessChangeRequest[]
+  feedbacks             FeedbackSubmission[]
+  placementApps         PlacementApplication[]
+  bookLoans             BookLoan[]
+  bookRecommendations   BookRecommendation[]
+  projects              ProjectRecord[]
+  resumeUrl             String?
+  skills                String?
+}
+
+model FacultyProfile {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  empId          String   @unique
+  departmentId   String
+  department     Department @relation(fields: [departmentId], references: [id])
+  designation    String
+  cabin          String
+  specialization String
+  officeHours    String
+  courses        Course[]
+  mentees        StudentProfile[] @relation("MentorStudents")
+}
+
+model Course {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  title        String
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  semester     Int
+  semesterCode String   @default("SEM-V")
+  credits      Int      @default(3)
+  lecture      Int      @default(3)
+  tutorial     Int      @default(0)
+  practical    Int      @default(0)
+  project      Int      @default(0)
+  category     String   // Core | Elective | Lab | University Core | Open Elective | Honors
+  regulation   String   @default("R23")
+  slotCode     String
+  room         String
+  color        String   @default("#2563EB")
+  facultyId    String?
+  faculty      FacultyProfile? @relation(fields: [facultyId], references: [id], onDelete: SetNull)
+  syllabusJson String   @default("[]")
+  outcomesJson String   @default("[]")
+
+  timetableSlots    TimetableSlot[]
+  enrollments       Enrollment[]
+  materials         CourseMaterial[]
+  assignments       Assignment[]
+  examSchedules     ExamSchedule[]
+  examResults       ExamResult[]
+  examRegistrations ExamRegistration[]
+  revaluations      RevaluationRequest[]
+  discrepancies     AttendanceDiscrepancy[]
+}
+
+model TimetableSlot {
+  id        String @id @default(cuid())
+  courseId  String
+  course    Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  dayOfWeek Int    // 1=Mon ... 6=Sat
+  startTime String // "09:15"
+  endTime   String // "10:15"
+  room      String
+  type      String // THEORY | LAB
+}
+
+model Enrollment {
+  id           String   @id @default(cuid())
+  studentId    String
+  student      StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId     String
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  semesterCode String   @default("SEM-V")
+  status       String   @default("REGISTERED") // REGISTERED | WISHLIST | DROPPED | COMPLETED
+  createdAt    DateTime @default(now())
+
+  attendance AttendanceRecord[]
+
+  @@unique([studentId, courseId, semesterCode])
+}
+
+model AttendanceRecord {
+  id           String   @id @default(cuid())
+  enrollmentId String
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  date         String   // YYYY-MM-DD
+  slotLabel    String   @default("09:15-10:15")
+  status       String   // PRESENT | ABSENT | OD | MEDICAL
+  markedBy     String   @default("FACULTY")
+  createdAt    DateTime @default(now())
+
+  @@unique([enrollmentId, date, slotLabel])
+}
+
+model AttendanceDiscrepancy {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId   String
+  course     Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  date       String
+  reason     String
+  status     String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  resolution String?
+  createdAt  DateTime @default(now())
+}
+
+model CourseMaterial {
+  id           String   @id @default(cuid())
+  courseId     String
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title        String
+  unit         String   @default("Unit 1")
+  type         String   // NOTES | SLIDES | VIDEO | QUESTION_PAPER | SYLLABUS
+  fileName     String
+  fileUrl      String
+  uploadedBy   String
+  uploadedAt   DateTime @default(now())
+}
+
+model Assignment {
+  id          String   @id @default(cuid())
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  dueDate     DateTime
+  maxMarks    Int      @default(20)
+  weightage   Int      @default(10)
+  createdAt   DateTime @default(now())
+
+  submissions AssignmentSubmission[]
+}
+
+model AssignmentSubmission {
+  id           String   @id @default(cuid())
+  assignmentId String
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId    String
+  student      StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  fileName     String?
+  fileUrl      String?
+  textContent  String?
+  status       String   @default("SUBMITTED") // SUBMITTED | EVALUATED | LATE
+  marks        Float?
+  feedback     String?
+  submittedAt  DateTime @default(now())
+
+  @@unique([assignmentId, studentId])
+}
+
+model AcademicCalendarEvent {
+  id           String @id @default(cuid())
+  title        String
+  date         String // YYYY-MM-DD
+  endDate      String?
+  category     String // INSTRUCTIONAL | HOLIDAY | EXAM | EVENT | DEADLINE
+  semesterCode String @default("SEM-V")
+  description  String?
+}
+
+model ProjectRecord {
+  id           String   @id @default(cuid())
+  studentId    String
+  student      StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title        String
+  type         String   // MINI_PROJECT | CAPSTONE | INTERNSHIP | MOOC | CONFERENCE
+  guideName    String
+  organization String?
+  semesterCode String   @default("SEM-V")
+  status       String   @default("IN_PROGRESS") // PROPOSED | IN_PROGRESS | SUBMITTED | EVALUATED
+  marks        Float?
+  createdAt    DateTime @default(now())
+}
+
+model ExamSchedule {
+  id           String @id @default(cuid())
+  courseId     String
+  course       Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  examType     String // MID-I | MID-II | END_SEM | PRACTICAL | MAKEUP
+  date         String // YYYY-MM-DD
+  startTime    String
+  endTime      String
+  hall         String
+  seatNo       String
+  semesterCode String @default("SEM-V")
+}
+
+model ExamResult {
+  id               String @id @default(cuid())
+  studentId        String
+  student          StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId         String
+  course           Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  semesterCode     String
+  internalMax      Float  @default(40)
+  internalObtained Float
+  externalMax      Float  @default(60)
+  externalObtained Float
+  totalMarks       Float
+  grade            String
+  gradePoint       Float
+  credits          Int
+  status           String @default("PASS") // PASS | FAIL | PENDING
+  examMonth        String @default("Nov 2026")
+  weightageJson    String @default("[]")
+
+  @@unique([studentId, courseId, semesterCode])
+}
+
+model ExamRegistration {
+  id           String   @id @default(cuid())
+  studentId    String
+  student      StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId     String
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  examType     String   // REGULAR | ARREAR | SUPPLEMENTARY | MAKEUP
+  feeAmount    Float    @default(500)
+  status       String   @default("REGISTERED")
+  createdAt    DateTime @default(now())
+}
+
+model RevaluationRequest {
+  id        String   @id @default(cuid())
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  examType  String   @default("END_SEM")
+  reqType   String   @default("REVALUATION") // REVALUATION | SCRIPT_VIEW
+  reason    String
+  status    String   @default("SUBMITTED") // SUBMITTED | UNDER_REVIEW | COMPLETED
+  createdAt DateTime @default(now())
+}
+
+model AdmissionDocument {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  docType    String   // 10TH_MEMO | 12TH_MEMO | TC | APAAR_ID | AADHAAR | INCOME_CERT | CASTE_CERT | PHOTO
+  fileName   String
+  fileUrl    String
+  status     String   @default("PENDING") // PENDING | VERIFIED | REJECTED
+  remarks    String?
+  uploadedAt DateTime @default(now())
+}
+
+model FeeItem {
+  id           String   @id @default(cuid())
+  studentId    String
+  student      StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title        String
+  category     String   // TUITION | HOSTEL | TRANSPORT | EXAM | LIBRARY | MISC
+  semesterCode String   @default("SEM-V")
+  amount       Float
+  paidAmount   Float    @default(0)
+  dueDate      String
+  status       String   @default("PENDING") // PENDING | PARTIAL | PAID
+  transactions PaymentTransaction[]
+}
+
+model PaymentTransaction {
+  id         String   @id @default(cuid())
+  feeItemId  String
+  feeItem    FeeItem  @relation(fields: [feeItemId], references: [id], onDelete: Cascade)
+  studentId  String
+  student    StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  amount     Float
+  method     String   // UPI_SANDBOX | CARD_SANDBOX | NETBANKING_SANDBOX | WALLET
+  receiptNo  String   @unique
+  gatewayRef String
+  signature  String
+  status     String   @default("VERIFIED")
+  paidAt     DateTime @default(now())
+}
+
+model WalletAccount {
+  id           String @id @default(cuid())
+  studentId    String @unique
+  student      StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  balance      Float  @default(0)
+  transactions WalletTransaction[]
+}
+
+model WalletTransaction {
+  id        String   @id @default(cuid())
+  walletId  String
+  wallet    WalletAccount @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  amount    Float
+  type      String   // CREDIT | DEBIT
+  note      String
+  createdAt DateTime @default(now())
+}
+
+model RefundRequest {
+  id        String   @id @default(cuid())
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  amount    Float
+  reason    String
+  status    String   @default("SUBMITTED") // SUBMITTED | UNDER_REVIEW | APPROVED | REJECTED
+  createdAt DateTime @default(now())
+}
+
+model Club {
+  id          String @id @default(cuid())
+  name        String @unique
+  category    String // TECHNICAL | CULTURAL | SPORTS | LITERARY | INNOVATION
+  coordinator String
+  description String
+  memberships ClubMembership[]
+}
+
+model ClubMembership {
+  id        String   @id @default(cuid())
+  clubId    String
+  club      Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  joinedAt  DateTime @default(now())
+
+  @@unique([clubId, studentId])
+}
+
+model CampusEvent {
+  id              String   @id @default(cuid())
+  title           String
+  category        String   // TECHNICAL | CULTURAL | SPORTS | WORKSHOP | HACKATHON | CONVOCATION
+  clubName        String
+  description     String
+  venue           String
+  date            String
+  time            String
+  deadline        String
+  totalSeats      Int      @default(100)
+  status          String   @default("UPCOMING") // UPCOMING | ONGOING | COMPLETED
+  registrations   EventRegistration[]
+}
+
+model EventRegistration {
+  id                String   @id @default(cuid())
+  eventId           String
+  event             CampusEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  studentId         String
+  student           StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  status            String   @default("REGISTERED")
+  certificateIssued Boolean  @default(false)
+  registeredAt      DateTime @default(now())
+
+  @@unique([eventId, studentId])
+}
+
+model EventProposal {
+  id           String   @id @default(cuid())
+  studentId    String
+  student      StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title        String
+  category     String
+  proposedDate String
+  budget       Float    @default(0)
+  description  String
+  status       String   @default("SUBMITTED")
+  createdAt    DateTime @default(now())
+}
+
+model InternationalRequest {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  type       String   // SEMESTER_ABROAD | INTL_INTERNSHIP | EXCHANGE | CREDIT_TRANSFER | INBOUND | OUTBOUND
+  country    String
+  university String
+  program    String
+  status     String   @default("SUBMITTED") // SUBMITTED | UNDER_REVIEW | APPROVED | REJECTED
+  remarks    String?
+  createdAt  DateTime @default(now())
+}
+
+model ServiceRequest {
+  id            String   @id @default(cuid())
+  applicationId String   @unique
+  studentId     String
+  student       StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  category      String   // BONAFIDE | TRANSCRIPT | NOC | INTERNSHIP_PERM | SCHOLARSHIP | TRANSPORT | FACILITY | LATE_HOUR | GRIEVANCE | HELPDESK
+  purpose       String
+  description   String
+  assignedDept  String
+  currentStage  String   @default("Department Review")
+  status        String   @default("SUBMITTED") // DRAFT | SUBMITTED | UNDER_REVIEW | APPROVED | REJECTED | COMPLETED
+  remarks       String?
+  documentUrl   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model TransportRoute {
+  id        String @id @default(cuid())
+  routeNo   String @unique
+  name      String
+  stopsJson String
+  timing    String
+  fee       Float
+  seats     Int    @default(45)
+}
+
+model Achievement {
+  id        String   @id @default(cuid())
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title     String
+  category  String   // HACKATHON | SPORTS | PUBLICATION | CERTIFICATION | AWARD
+  issuer    String
+  date      String
+  verified  Boolean  @default(false)
+}
+
+model HostelLeaveRequest {
+  id            String   @id @default(cuid())
+  studentId     String
+  student       StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  leaveType     String   // WEEKEND_OUTING | HOME_LEAVE | EMERGENCY | MEDICAL
+  visitingPlace String
+  fromDate      String
+  fromTime      String
+  toDate        String
+  toTime        String
+  reason        String
+  mentorStatus  String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  wardenStatus  String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  status        String   @default("SUBMITTED") // SUBMITTED | MENTOR_APPROVED | APPROVED | REJECTED | REVOKED
+  qrToken       String?  @unique
+  qrExpiresAt   DateTime?
+  remarks       String?
+  createdAt     DateTime @default(now())
+}
+
+model MessMenu {
+  id        String @id @default(cuid())
+  day       String @unique
+  breakfast String
+  lunch     String
+  snacks    String
+  dinner    String
+}
+
+model HostelComplaint {
+  id            String   @id @default(cuid())
+  studentId     String
+  student       StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  type          String   // MESS | ELECTRICAL | PLUMBING | WIFI | CARPENTRY | HOUSEKEEPING
+  summary       String
+  attachmentUrl String?
+  status        String   @default("OPEN") // OPEN | IN_PROGRESS | RESOLVED
+  resolution    String?
+  createdAt     DateTime @default(now())
+}
+
+model MessChangeRequest {
+  id            String   @id @default(cuid())
+  studentId     String
+  student       StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  currentMess   String
+  requestedMess String
+  reason        String
+  status        String   @default("SUBMITTED")
+  createdAt     DateTime @default(now())
+}
+
+model FeedbackSubmission {
+  id           String   @id @default(cuid())
+  studentId    String?  // null when anonymous to strictly prevent identity exposure
+  student      StudentProfile? @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  anonHash     String?  // one-way hash to prevent duplicates without storing identity
+  category     String   // FACULTY | COURSE | INFRASTRUCTURE | HOSTEL | MESS | HEALTH_CENTRE | GENERAL
+  targetName   String
+  rating       Int
+  comments     String
+  isAnonymous  Boolean  @default(true)
+  semesterCode String   @default("SEM-V")
+  status       String   @default("SUBMITTED")
+  createdAt    DateTime @default(now())
+}
+
+model PlacementDrive {
+  id           String   @id @default(cuid())
+  company      String
+  role         String
+  ctc          String
+  location     String
+  deadline     String
+  minCgpa      Float    @default(6.5)
+  branchesJson String   @default("[\"CSE\",\"ECE\",\"IT\",\"AI&DS\"]")
+  description  String
+  status       String   @default("OPEN") // OPEN | CLOSED | COMPLETED
+  apps         PlacementApplication[]
+}
+
+model PlacementApplication {
+  id            String   @id @default(cuid())
+  driveId       String
+  drive         PlacementDrive @relation(fields: [driveId], references: [id], onDelete: Cascade)
+  studentId     String
+  student       StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  status        String   @default("APPLIED") // APPLIED | SHORTLISTED | INTERVIEW | SELECTED | REJECTED
+  interviewDate String?
+  resumeUrl     String?
+  appliedAt     DateTime @default(now())
+
+  @@unique([driveId, studentId])
+}
+
+model Book {
+  id              String     @id @default(cuid())
+  title           String
+  author          String
+  isbn            String     @unique
+  publisher       String
+  category        String
+  totalCopies     Int        @default(5)
+  availableCopies Int        @default(5)
+  shelf           String
+  loans           BookLoan[]
+}
+
+model BookLoan {
+  id         String   @id @default(cuid())
+  bookId     String
+  book       Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  studentId  String
+  student    StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  issuedAt   String
+  dueDate    String
+  returnedAt String?
+  fineAmount Float    @default(0)
+  status     String   @default("ISSUED") // ISSUED | RETURNED | RENEWED | RESERVED
+}
+
+model BookRecommendation {
+  id        String   @id @default(cuid())
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title     String
+  author    String
+  isbn      String?
+  publisher String?
+  copies    Int      @default(1)
+  remarks   String?
+  status    String   @default("REQUESTED")
+  createdAt DateTime @default(now())
+}
+
+model Announcement {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  category    String   // ACADEMICS | EVENTS | RESEARCH | INNOVATION | GENERAL
+  audience    String   @default("ALL")
+  pinned      Boolean  @default(false)
+  createdById String?
+  createdBy   User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  publishedAt DateTime @default(now())
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  fromUserId String
+  fromUser   User     @relation("SentMessages", fields: [fromUserId], references: [id], onDelete: Cascade)
+  toUserId   String
+  toUser     User     @relation("ReceivedMessages", fields: [toUserId], references: [id], onDelete: Cascade)
+  subject    String
+  body       String
+  read       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model DashboardPreference {
+  id               String @id @default(cuid())
+  userId           String @unique
+  user             User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pinnedRoutesJson String @default("[\"/academics/attendance\",\"/academics/timetable\",\"/academics/assignments\",\"/finance\"]")
+  recentRoutesJson String @default("[]")
+  widgetsJson      String @default("[\"kpis\",\"timetable\",\"quickActions\",\"charts\",\"announcements\",\"actionPlan\",\"courses\",\"events\",\"mentor\",\"assignments\",\"feedback\"]")
+}

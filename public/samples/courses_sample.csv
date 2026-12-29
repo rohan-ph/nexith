@@ -1,0 +1,5 @@
+code,title,department,semester,credits,category,slotCode,room
+CS320,Compiler Design,CSE,6,4,Core,A2,A-301
+CS321,Software Engineering,CSE,6,3,Core,B2,A-302
+AI310,Deep Learning,AI&DS,6,3,Elective,C2,C-104
+EC318,VLSI Design,ECE,6,4,Core,D2,B-201

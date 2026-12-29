@@ -1,0 +1,16 @@
+// Production PostgreSQL Mirror Schema for MYKEC
+// To deploy on PostgreSQL: copy this file over schema.prisma (or pass --schema)
+// and set DATABASE_URL="postgresql://user:pass@host:5432/mykec?schema=public".
+// All models match prisma/schema.prisma with provider = "postgresql".
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Note: Copy model definitions from prisma/schema.prisma directly when switching providers.
+// SQLite-compatible types (String, Int, Float, Boolean, DateTime) map 1:1 to PostgreSQL!
