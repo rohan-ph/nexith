@@ -4,36 +4,28 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { BookOpen, Eye, EyeOff, GraduationCap, Lock, Users } from "lucide-react";
-import { KecLogo } from "@/components/KecLogo";
 import { Button, Input } from "@/components/ui";
-import { DEMO_ACCOUNTS } from "@/lib/constants";
 import { useApp } from "@/components/AppContext";
 
-const ROLE_ICONS = {
-  STUDENT: GraduationCap,
-  FACULTY: BookOpen,
-  PARENT: Users,
-} as const;
+const ROLE_OPTIONS = [
+  { role: "STUDENT" as const, label: "Student", icon: GraduationCap, placeholder: "e.g., 24KE1A0501" },
+  { role: "FACULTY" as const, label: "Faculty", icon: BookOpen, placeholder: "e.g., FAC101" },
+  { role: "PARENT" as const, label: "Parent", icon: Users, placeholder: "e.g., PAR501" },
+];
 
 export default function LoginPage() {
   const router = useRouter();
   const { refreshSession } = useApp();
 
   const [role, setRole] = useState<"STUDENT" | "FACULTY" | "PARENT">("STUDENT");
-  const [loginId, setLoginId] = useState("24KE1A0501");
-  const [password, setPassword] = useState("Password@123");
+  const [loginId, setLoginId] = useState("");
+  const [password, setPassword] = useState("");
   const [showPwd, setShowPwd] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const selectRole = (r: "STUDENT" | "FACULTY" | "PARENT") => {
-    setRole(r);
-    const acc = DEMO_ACCOUNTS.find((a) => a.role === r);
-    if (acc) setLoginId(acc.loginId);
-    setPassword("Password@123");
-    setError(null);
-  };
+  const activeRole = ROLE_OPTIONS.find((r) => r.role === role) ?? ROLE_OPTIONS[0];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,8 +55,8 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-[#F8FAFC] dark:bg-[#0B1220]">
-      {/* Left Institutional Brand Panel */}
-      <div className="relative hidden lg:flex lg:col-span-6 flex-col justify-between p-12 xl:p-16 bg-[#102A56] text-white overflow-hidden">
+      {/* Left Institutional Panel — Centered KEC Logo + MYKEC below */}
+      <div className="relative hidden lg:flex lg:col-span-6 flex-col items-center justify-center p-12 xl:p-16 bg-[#102A56] text-white overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.06]"
           style={{
@@ -74,63 +66,49 @@ export default function LoginPage() {
           }}
         />
         <div className="absolute -bottom-28 -right-24 w-96 h-96 rounded-full bg-[#2563EB]/25 blur-3xl" />
+        <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-[#D4A843]/15 blur-3xl" />
 
-        <div className="relative z-10 flex items-center gap-3.5">
-          <KecLogo size={44} variant="light" />
-          <div>
-            <p className="text-xl font-bold tracking-tight">
-              MY<span className="text-[#D4A843]">KEC</span>
-            </p>
-            <p className="text-xs text-blue-100/80">Kuppam Engineering College · Kuppam, AP</p>
+        <div className="relative z-10 flex flex-col items-center text-center max-w-md">
+          <div className="w-48 h-48 xl:w-56 xl:h-56 rounded-full bg-white p-4 shadow-2xl border-4 border-[#D4A843]/80 flex items-center justify-center overflow-hidden">
+            <img
+              src="/kec-logo.png"
+              alt="Kuppam Engineering College Logo"
+              className="w-full h-full object-contain"
+            />
           </div>
-        </div>
 
-        <div className="relative z-10 max-w-lg my-auto">
-          <h1 className="text-4xl font-bold tracking-tight leading-[1.14]">
-            One Campus.<br />Three Focused Portals.
+          <h1 className="mt-7 text-5xl font-extrabold tracking-tight leading-none">
+            MY<span className="text-[#D4A843]">KEC</span>
           </h1>
-          <p className="mt-4 text-sm text-blue-100/80 leading-relaxed">
-            A calm, organized portal where every role sees exactly what matters — no clutter, no confusion.
+          <p className="mt-3 text-base font-medium text-blue-100/90">
+            Kuppam Engineering College
           </p>
-
-          <div className="mt-8 space-y-3">
-            {[
-              { icon: GraduationCap, title: "Student Portal", desc: "Attendance & calculator, timetable, assignments, marks, fees, and hostel leave passes." },
-              { icon: BookOpen, title: "Faculty Portal", desc: "Mark attendance, post assignment questions, grade submissions, upload notes, and enter exam marks." },
-              { icon: Users, title: "Parent Portal", desc: "Complete real-time view of your ward’s attendance, grades, assignments, fees, and hostel logs." },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.06] border border-white/10">
-                  <div className="h-9 w-9 rounded-xl bg-[#D4A843]/20 text-[#D4A843] flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold">{item.title}</p>
-                    <p className="text-xs text-blue-100/75 mt-0.5 leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <p className="mt-1 text-sm text-blue-100/70">
+            One Campus. One Platform.
+          </p>
         </div>
 
-        <p className="relative z-10 text-xs text-blue-100/55">
-          © 2026 Kuppam Engineering College · Demo environment with synthetic records
+        <p className="absolute bottom-8 z-10 text-xs text-blue-100/55">
+          © 2026 Kuppam Engineering College · Kuppam, Andhra Pradesh
         </p>
       </div>
 
       {/* Right Clean Login Form */}
       <div className="lg:col-span-6 flex flex-col justify-center px-6 py-10 sm:px-12">
         <div className="w-full max-w-[420px] mx-auto">
-          <div className="flex lg:hidden items-center gap-3 mb-8">
-            <KecLogo size={40} />
-            <div>
-              <p className="text-lg font-bold text-[#102A56] dark:text-white leading-none">
-                MY<span className="text-[#D4A843]">KEC</span>
-              </p>
-              <p className="text-xs text-[#64748B] mt-0.5">Kuppam Engineering College</p>
+          {/* Mobile Brand Header */}
+          <div className="flex flex-col items-center text-center lg:hidden mb-8">
+            <div className="w-24 h-24 rounded-full bg-white p-2 shadow-md border-2 border-[#D4A843]/80 flex items-center justify-center overflow-hidden">
+              <img
+                src="/kec-logo.png"
+                alt="Kuppam Engineering College Logo"
+                className="w-full h-full object-contain"
+              />
             </div>
+            <p className="mt-3 text-2xl font-extrabold text-[#102A56] dark:text-white leading-none">
+              MY<span className="text-[#D4A843]">KEC</span>
+            </p>
+            <p className="text-xs text-[#64748B] mt-1">Kuppam Engineering College</p>
           </div>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
@@ -142,14 +120,17 @@ export default function LoginPage() {
 
           {/* 3 Clean Role Selector Cards */}
           <div className="grid grid-cols-3 gap-2.5 mt-6">
-            {DEMO_ACCOUNTS.map((acc) => {
-              const Icon = ROLE_ICONS[acc.role as keyof typeof ROLE_ICONS];
-              const active = role === acc.role;
+            {ROLE_OPTIONS.map((item) => {
+              const Icon = item.icon;
+              const active = role === item.role;
               return (
                 <button
-                  key={acc.role}
+                  key={item.role}
                   type="button"
-                  onClick={() => selectRole(acc.role as "STUDENT" | "FACULTY" | "PARENT")}
+                  onClick={() => {
+                    setRole(item.role);
+                    setError(null);
+                  }}
                   className={`flex flex-col items-center gap-1.5 py-3.5 px-2 rounded-2xl border transition cursor-pointer ${
                     active
                       ? "border-[#102A56] bg-[#102A56] text-white shadow-sm dark:border-[#2563EB] dark:bg-[#2563EB]"
@@ -157,7 +138,7 @@ export default function LoginPage() {
                   }`}
                 >
                   <Icon className="w-5 h-5" />
-                  <span className="text-xs font-semibold">{acc.label}</span>
+                  <span className="text-xs font-semibold">{item.label}</span>
                 </button>
               );
             })}
@@ -177,7 +158,7 @@ export default function LoginPage() {
               <Input
                 value={loginId}
                 onChange={(e) => setLoginId(e.target.value)}
-                placeholder={role === "STUDENT" ? "24KE1A0501" : role === "FACULTY" ? "FAC101" : "PAR501"}
+                placeholder={activeRole.placeholder}
                 required
               />
             </div>
@@ -187,7 +168,7 @@ export default function LoginPage() {
                 <label className="text-xs font-semibold text-[#0F172A] dark:text-slate-200">Password</label>
                 <button
                   type="button"
-                  onClick={() => toast.info("Demo password for all 3 portals: Password@123")}
+                  onClick={() => toast.info("Please contact the KEC ERP Helpdesk to reset your password.")}
                   className="text-xs font-medium text-[#2563EB] hover:underline cursor-pointer"
                 >
                   Forgot password?
@@ -198,6 +179,7 @@ export default function LoginPage() {
                   type={showPwd ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
                   required
                   className="pr-10"
                 />
@@ -228,14 +210,9 @@ export default function LoginPage() {
             </div>
 
             <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-              {submitting ? "Signing in..." : `Sign in as ${role === "STUDENT" ? "Student" : role === "FACULTY" ? "Faculty" : "Parent"}`}
+              {submitting ? "Signing in..." : `Sign in as ${activeRole.label}`}
             </Button>
           </form>
-
-          <div className="mt-6 p-3.5 rounded-2xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#111A2E] text-[11px] text-[#64748B] space-y-1">
-            <p className="font-semibold text-[#0F172A] dark:text-white">Demo Credentials (Password: <code className="text-[#102A56] dark:text-blue-300">Password@123</code>)</p>
-            <p>Student: <strong>24KE1A0501</strong> · Faculty: <strong>FAC101</strong> · Parent: <strong>PAR501</strong></p>
-          </div>
         </div>
       </div>
     </div>
