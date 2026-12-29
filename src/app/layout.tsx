@@ -20,7 +20,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "MYCAMPUS — CampusLedger ERP",
+  title: "OrientU — CampusLedger ERP",
   description: "One Campus. One Platform. Centralized digital campus portal for CampusLedger.",
   manifest: "/manifest.json",
 };

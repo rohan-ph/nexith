@@ -1,8 +1,8 @@
 {
-  "name": "mycampus-erp",
+  "name": "orientu-erp",
   "version": "1.0.0",
   "private": true,
-  "description": "MYCAMPUS — One Campus. One Platform. Modern College ERP & Student Management Portal for CampusLedger.",
+  "description": "OrientU — One Campus. One Platform. Modern College ERP & Student Management Portal for CampusLedger.",
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",

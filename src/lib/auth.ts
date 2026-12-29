@@ -16,9 +16,9 @@ export interface SessionPayload {
   departmentCode?: string | null;
 }
 
-const COOKIE_NAME = process.env.SESSION_COOKIE_NAME || "mycampus_session";
+const COOKIE_NAME = process.env.SESSION_COOKIE_NAME || "orientu_session";
 const SECRET = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "mycampus-local-dev-secret-2026-campusledger-secure"
+  process.env.AUTH_SECRET || "orientu-local-dev-secret-2026-campusledger-secure"
 );
 
 export async function createSessionToken(payload: SessionPayload, rememberMe = false) {

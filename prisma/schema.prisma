@@ -62,7 +62,7 @@ model SystemSetting {
   id                  String   @id @default("default")
   institutionName     String   @default("CampusLedger")
   institutionShort    String   @default("CampusLedger")
-  platformName        String   @default("MYCAMPUS")
+  platformName        String   @default("OrientU")
   tagline             String   @default("One Campus. One Platform.")
   currentAcademicYear String   @default("2026-27")
   currentSemester     String   @default("SEM-V")

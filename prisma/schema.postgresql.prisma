@@ -1,6 +1,6 @@
-// Production PostgreSQL Mirror Schema for MYCAMPUS
+// Production PostgreSQL Mirror Schema for OrientU
 // To deploy on PostgreSQL: copy this file over schema.prisma (or pass --schema)
-// and set DATABASE_URL="postgresql://user:pass@host:5432/mycampus?schema=public".
+// and set DATABASE_URL="postgresql://user:pass@host:5432/orientu?schema=public".
 // All models match prisma/schema.prisma with provider = "postgresql".
 
 generator client {

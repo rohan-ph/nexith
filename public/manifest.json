@@ -1,6 +1,6 @@
 {
-  "name": "MYCAMPUS — CampusLedger",
-  "short_name": "MYCAMPUS",
+  "name": "OrientU — CampusLedger",
+  "short_name": "OrientU",
   "description": "One Campus. One Platform. College ERP & Student Management Portal for CampusLedger.",
   "start_url": "/",
   "display": "standalone",

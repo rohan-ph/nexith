@@ -1,0 +1,12 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OrientU Logo">
+  <rect width="240" height="240" rx="52" fill="#102A56"/>
+  <rect x="14" y="14" width="212" height="212" rx="42" stroke="#D4A843" stroke-width="4" stroke-opacity="0.9"/>
+  <!-- Stylized graduation cap emblem -->
+  <path d="M120 48L184 78L120 108L56 78L120 48Z" fill="#D4A843"/>
+  <path d="M78 91V126C78 139 97 150 120 150C143 150 162 139 162 126V91L120 111L78 91Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M174 85V130" stroke="#D4A843" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="174" cy="134" r="6" fill="#D4A843"/>
+  <!-- Bold OU monogram -->
+  <circle cx="94" cy="174" r="15" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M132 159V175C132 183 139 189 147 189C155 189 162 183 162 175V159" stroke="#D4A843" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

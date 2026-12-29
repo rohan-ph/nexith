@@ -400,10 +400,10 @@ export const EN_TO_TE: Record<string, string> = {
   "Sun": "ఆది",
   "Search records...": "రికార్డులు వెతకండి...",
   "No matching records found.": "సరిపోయే రికార్డులు కనుగొనబడలేదు.",
-  "Loading MYCAMPUS...": "MYCAMPUS లోడ్ అవుతోంది...",
+  "Loading OrientU...": "OrientU లోడ్ అవుతోంది...",
 
   // Login Page
-  "Sign in to MYCAMPUS": "MYCAMPUS లో సైన్ ఇన్ చేయండి",
+  "Sign in to OrientU": "OrientU లో సైన్ ఇన్ చేయండి",
   "Choose your portal below to continue.": "కొనసాగడానికి క్రింది మీ పోర్టల్‌ను ఎంచుకోండి.",
   "Registration Number": "రిజిస్ట్రేషన్ సంఖ్య",
   "Employee ID": "ఉద్యోగి ID",

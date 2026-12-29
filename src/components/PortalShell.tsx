@@ -138,7 +138,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1220]">
         <div className="flex flex-col items-center gap-3">
           <KecLogo size={44} />
-          <p className="text-sm font-medium text-[#64748B]">Loading MYCAMPUS...</p>
+          <p className="text-sm font-medium text-[#64748B]">Loading OrientU...</p>
         </div>
       </div>
     );
@@ -179,7 +179,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
           {!collapsed && (
             <div className="min-w-0">
               <p className="text-[15px] font-bold tracking-tight text-[#102A56] dark:text-white leading-none">
-                MY<span className="text-[#D4A843]">CAMPUS</span>
+                Orient<span className="text-[#D4A843]">U</span>
               </p>
               <p data-no-translate className="text-[10px] font-medium text-[#64748B] dark:text-slate-400 mt-1 truncate">
                 {lang === "te"

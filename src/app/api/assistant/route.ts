@@ -214,7 +214,7 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json({
-    answer: `I can look up your **authorized MYCAMPUS records** in real time. Try asking:\n- "What is my next class?"\n- "What is my attendance in Data Structures?"\n- "How many classes should I attend to reach ${threshold}%?"\n- "When is my next examination?"\n- "Which assignments are pending?"\n- "What is my outstanding fee balance?"\n- "What is my current CGPA?"`,
-    sources: ["MYCAMPUS Knowledge Router"],
+    answer: `I can look up your **authorized OrientU records** in real time. Try asking:\n- "What is my next class?"\n- "What is my attendance in Data Structures?"\n- "How many classes should I attend to reach ${threshold}%?"\n- "When is my next examination?"\n- "Which assignments are pending?"\n- "What is my outstanding fee balance?"\n- "What is my current CGPA?"`,
+    sources: ["OrientU Knowledge Router"],
   });
 }

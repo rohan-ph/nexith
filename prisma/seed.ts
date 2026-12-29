@@ -5,7 +5,7 @@ import crypto from "crypto";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding MYCAMPUS (CampusLedger) database...");
+  console.log("Seeding OrientU (CampusLedger) database...");
 
   // Clear existing data in dependency order for idempotent re-seeding
   await prisma.auditLog.deleteMany();
@@ -65,7 +65,7 @@ async function main() {
       id: "default",
       institutionName: "CampusLedger",
       institutionShort: "CampusLedger",
-      platformName: "MYCAMPUS",
+      platformName: "OrientU",
       tagline: "One Campus. One Platform.",
       currentAcademicYear: "2026-27",
       currentSemester: "SEM-V",
@@ -126,7 +126,7 @@ async function main() {
   const studentUser = await prisma.user.create({
     data: {
       loginId: "24KE1A0501",
-      email: "aarav.reddy@mycampus.edu.in",
+      email: "aarav.reddy@orientu.edu.in",
       passwordHash,
       name: "Aarav Reddy",
       role: "STUDENT",
@@ -138,7 +138,7 @@ async function main() {
   const student2User = await prisma.user.create({
     data: {
       loginId: "24KE1A0502",
-      email: "divya.sri@mycampus.edu.in",
+      email: "divya.sri@orientu.edu.in",
       passwordHash,
       name: "Divya Sri K",
       role: "STUDENT",
@@ -149,7 +149,7 @@ async function main() {
   const student3User = await prisma.user.create({
     data: {
       loginId: "24KE1A0503",
-      email: "karthik.n@mycampus.edu.in",
+      email: "karthik.n@orientu.edu.in",
       passwordHash,
       name: "Karthik Nair",
       role: "STUDENT",
@@ -1267,7 +1267,7 @@ async function main() {
   // Audit Log & Login History
   await prisma.auditLog.createMany({
     data: [
-      { userId: adminUser.id, action: "SEED_INITIALIZED", entity: "System", details: "Initial MYCAMPUS synthetic dataset loaded" },
+      { userId: adminUser.id, action: "SEED_INITIALIZED", entity: "System", details: "Initial OrientU synthetic dataset loaded" },
       { userId: hodUser.id, action: "UPDATE_THRESHOLD", entity: "SystemSetting", details: "Confirmed 75% minimum attendance policy" },
       { userId: studentUser.id, action: "LEAVE_APPROVED", entity: "HostelLeaveRequest", details: "Home leave QR pass generated" },
     ],

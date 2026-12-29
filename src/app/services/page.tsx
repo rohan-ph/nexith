@@ -168,7 +168,7 @@ export default function ServicesPage() {
                 <KecLogo size={40} variant="light" />
                 <div>
                   <p className="text-sm font-bold tracking-tight">CAMPUSLEDGER</p>
-                  <p className="text-[10px] text-[#D4A843] font-medium">MYCAMPUS DIGITAL STUDENT ID</p>
+                  <p className="text-[10px] text-[#D4A843] font-medium">OrientU DIGITAL STUDENT ID</p>
                 </div>
               </div>
             </div>

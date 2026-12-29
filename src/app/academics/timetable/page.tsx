@@ -55,7 +55,7 @@ export default function TimetablePage() {
               size="sm"
               onClick={() =>
                 downloadICS(
-                  "mycampus-timetable.ics",
+                  "orientu-timetable.ics",
                   slots.map((s) => ({
                     title: `${s.courseCode} - ${s.courseTitle}`,
                     dayOfWeek: s.dayOfWeek,

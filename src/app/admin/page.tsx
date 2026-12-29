@@ -128,7 +128,7 @@ export default function AdminPage() {
           <div className="p-5">
             <DataTable
               rows={data.users || []}
-              exportName="mycampus-users.csv"
+              exportName="orientu-users.csv"
               columns={[
                 { key: "loginId", label: "Login ID" },
                 { key: "name", label: "Name" },
@@ -148,7 +148,7 @@ export default function AdminPage() {
 
       {tab === "settings" && settingsForm && (
         <Card className="max-w-2xl">
-          <CardHeader title="Institution & Module Settings" subtitle="Changes take effect immediately across MYCAMPUS" />
+          <CardHeader title="Institution & Module Settings" subtitle="Changes take effect immediately across OrientU" />
           <form onSubmit={saveSettings} className="p-5 space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
@@ -195,7 +195,7 @@ export default function AdminPage() {
           <div className="p-5">
             <DataTable
               rows={data.auditLogs || []}
-              exportName="mycampus-audit-logs.csv"
+              exportName="orientu-audit-logs.csv"
               columns={[
                 { key: "createdAt", label: "Time", render: (r) => formatDateShort(r.createdAt) },
                 { key: "action", label: "Action", render: (r) => <Badge tone="navy">{r.action}</Badge> },

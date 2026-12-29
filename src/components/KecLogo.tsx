@@ -10,8 +10,8 @@ export function KecLogo({
 }) {
   return (
     <img
-      src="/mycampus-logo.svg"
-      alt="MYCAMPUS Logo"
+      src="/orientu-logo.svg"
+      alt="OrientU Logo"
       width={size}
       height={size}
       style={{ width: size, height: size }}

@@ -55,7 +55,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-[#F8FAFC] dark:bg-[#0B1220]">
-      {/* Left Institutional Panel — Centered MYCAMPUS Logo + Label */}
+      {/* Left Institutional Panel — Centered OrientU Logo + Label */}
       <div className="relative hidden lg:flex lg:col-span-6 flex-col items-center justify-center p-12 xl:p-16 bg-[#102A56] text-white overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.06]"
@@ -71,14 +71,14 @@ export default function LoginPage() {
         <div className="relative z-10 flex flex-col items-center text-center max-w-md">
           <div className="w-44 h-44 xl:w-52 xl:h-52 rounded-[44px] shadow-2xl overflow-hidden flex items-center justify-center">
             <img
-              src="/mycampus-logo.svg"
-              alt="MYCAMPUS Logo"
+              src="/orientu-logo.svg"
+              alt="OrientU Logo"
               className="w-full h-full object-contain"
             />
           </div>
 
           <h1 className="mt-7 text-5xl font-extrabold tracking-tight leading-none">
-            MY<span className="text-[#D4A843]">CAMPUS</span>
+            Orient<span className="text-[#D4A843]">U</span>
           </h1>
           <p className="mt-3 text-base font-medium text-blue-100/90">
             CampusLedger
@@ -99,18 +99,18 @@ export default function LoginPage() {
           {/* Mobile Brand Header */}
           <div className="flex flex-col items-center text-center lg:hidden mb-8">
             <img
-              src="/mycampus-logo.svg"
-              alt="MYCAMPUS Logo"
+              src="/orientu-logo.svg"
+              alt="OrientU Logo"
               className="w-20 h-20 rounded-2xl shadow-md"
             />
             <p className="mt-3 text-2xl font-extrabold text-[#102A56] dark:text-white leading-none">
-              MY<span className="text-[#D4A843]">CAMPUS</span>
+              Orient<span className="text-[#D4A843]">U</span>
             </p>
             <p className="text-xs text-[#64748B] mt-1">CampusLedger</p>
           </div>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
-            Sign in to MYCAMPUS
+            Sign in to OrientU
           </h2>
           <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1">
             Choose your portal below to continue.

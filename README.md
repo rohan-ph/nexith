@@ -1,7 +1,7 @@
-# 🎓 MYCAMPUS - CampusLedger ERP
+# 🎓 OrientU - CampusLedger ERP
 
 <div align="center">
-  <img src="public/mycampus-logo.svg" alt="MYCAMPUS Logo" width="160" />
+  <img src="public/orientu-logo.svg" alt="OrientU Logo" width="160" />
 
   <br /><br />
 
@@ -127,7 +127,7 @@ npm run start
 Development defaults to zero-config SQLite (`prisma/dev.db`). To deploy on PostgreSQL:
 
 1. Switch `provider = "postgresql"` in `prisma/schema.prisma` (see `prisma/schema.postgresql.prisma`).
-2. Set `DATABASE_URL="postgresql://user:pass@host:5432/mycampus?schema=public"` in `.env`.
+2. Set `DATABASE_URL="postgresql://user:pass@host:5432/orientu?schema=public"` in `.env`.
 3. Set a strong random `AUTH_SECRET` and configure S3-compatible private object storage (see `.env.example`).
 4. Run `npx prisma migrate dev --name init && npm run db:seed`.
 
